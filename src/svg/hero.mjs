@@ -165,11 +165,11 @@ export function renderHeroSvg(stats, config) {
     <clipPath id="hero-avatar-clip">
       <path d="${innerArchPath}" />
     </clipPath>
-    <pattern id="hero-wood-frame" width="14" height="28" patternUnits="userSpaceOnUse">
-      <rect width="14" height="28" fill="#261505" />
-      <path d="M 3 0 Q 5 14 2 28" fill="none" stroke="#331d09" stroke-width="1.3" />
-      <path d="M 9 0 Q 7 14 10 28" fill="none" stroke="#331d09" stroke-width="1.1" />
-      <path d="M 13 0 Q 12 14 14 28" fill="none" stroke="#331d09" stroke-width="0.9" />
+    <pattern id="hero-wood-frame" width="16" height="30" patternUnits="userSpaceOnUse">
+      <rect width="16" height="30" fill="#9e6b43" />
+      <path d="M 3 0 Q 5 15 2 30" fill="none" stroke="#855733" stroke-opacity="0.55" stroke-width="1.2" />
+      <path d="M 10 0 Q 8 15 11 30" fill="none" stroke="#855733" stroke-opacity="0.45" stroke-width="1" />
+      <path d="M 14 0 Q 15 15 13 30" fill="none" stroke="#b37d53" stroke-opacity="0.35" stroke-width="0.9" />
     </pattern>
     <linearGradient id="hero-apple-grad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="${THEME.red}" />
@@ -203,11 +203,11 @@ export function renderHeroSvg(stats, config) {
   <path d="M 202 48 Q 328 30 444 50" fill="none" stroke="${THEME.green}" stroke-opacity="0.35" stroke-width="1.3" />
   <path d="M 444 50 C 450 44 458 45 459 50 C 454 54 448 53 444 50 Z" fill="${THEME.green}" fill-opacity="0.65" />
 
-  <!-- Larger Arched Farmhouse Window Avatar Frame in dark wood (#261505 with #331d09 grain) -->
-  <path d="${archPath}" fill="url(#hero-wood-frame)" stroke="#331d09" stroke-width="1.2" stroke-linejoin="round" />
+  <!-- Larger Arched Farmhouse Window Avatar Frame in warm oak wood (#9e6b43 with subtle grain) -->
+  <path d="${archPath}" fill="url(#hero-wood-frame)" stroke="#754b2b" stroke-width="1.2" stroke-linejoin="round" />
   <path d="${innerArchPath}" fill="#141e17" />
   ${avatarMarkup}
-  <path d="${innerArchPath}" fill="none" stroke="#331d09" stroke-width="1" stroke-linejoin="round" />
+  <path d="${innerArchPath}" fill="none" stroke="#754b2b" stroke-width="1" stroke-linejoin="round" />
 
   <!-- Identity & Tagline -->
   <text x="200" y="56" class="sans" font-size="14.5" font-weight="700" letter-spacing="0.4" fill="${THEME.green}">@${esc(stats.profile.username)}</text>
