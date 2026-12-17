@@ -43,7 +43,7 @@
   <rect x="836" y="54" width="12" height="10" rx="2" fill="#2c190d" />
 
   <!-- Main Wooden Farm Plaque -->
-  <rect x="2" y="6" width="896" height="54" rx="13" fill="url(#sign-projects-wood)" stroke="#630b11" stroke-width="2" />
+  <rect x="2" y="6" width="896" height="54" rx="13" fill="url(#sign-projects-wood)" stroke="#261505" stroke-width="2.5" />
 
   <!-- Subtle wood-grain planks & green orchard moss tint -->
   <g clip-path="url(#sign-projects-clip)">
