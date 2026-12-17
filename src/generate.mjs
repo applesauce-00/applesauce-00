@@ -1,5 +1,5 @@
 /**
- * Main CLI entrypoint: fetches stats (live or --demo), renders all SVG cards, and updates README.md.
+ * Main CLI entrypoint: fetches stats (live or --demo), renders all SVG cards & wooden section signs, and updates README.md.
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -12,11 +12,19 @@ import { renderAppleTreeSvg } from './svg/apple-tree.mjs';
 import { renderLanguagesSvg } from './svg/languages.mjs';
 import { renderProjectsSvg } from './svg/projects.mjs';
 import { renderActivitySvg } from './svg/activity.mjs';
+import { renderSectionSignSvg } from './svg/section-sign.mjs';
 import { formatUtcTimestamp } from './svg/theme.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
+
+const SECTION_SIGNS = [
+  { file: 'section-orchard.svg', id: 'orchard', title: 'The orchard I grew this year' },
+  { file: 'section-languages.svg', id: 'languages', title: 'Languages I build with' },
+  { file: 'section-projects.svg', id: 'projects', title: 'Top projects & developer contributions' },
+  { file: 'section-activity.svg', id: 'activity', title: 'Contribution stats & activity' },
+];
 
 export function renderReadmeMarkdown(stats) {
   const projectLinks = (stats.topProjects || [])
@@ -41,28 +49,36 @@ export function renderReadmeMarkdown(stats) {
   <img src="./assets/hero.svg?v=${cacheKey}" alt="${stats.profile.displayName} (@${stats.profile.username}) Profile Banner" width="900" />
 </div>
 
-## The orchard I grew this year
+<br />
 
 <div align="center">
+  <img src="./assets/section-orchard.svg?v=${cacheKey}" alt="The orchard I grew this year" width="900" />
+  <br />
   <img src="./assets/apple-tree.svg?v=${cacheKey}" alt="Apple Tree Contribution Orchard" width="900" />
 </div>
 
-## Languages I build with
+<br />
 
 <div align="center">
+  <img src="./assets/section-languages.svg?v=${cacheKey}" alt="Languages I build with" width="900" />
+  <br />
   <img src="./assets/languages.svg?v=${cacheKey}" alt="Ranked Languages" width="900" />
 </div>
 
-## Top projects & developer contributions
+<br />
 
 <div align="center">
+  <img src="./assets/section-projects.svg?v=${cacheKey}" alt="Top projects and developer contributions" width="900" />
+  <br />
   <img src="./assets/projects.svg?v=${cacheKey}" alt="Top Orchard Projects and Collaborator Contributions" width="900" />
 </div>
 
 ${projectLinks ? `<details>\n<summary><strong>Quick repository links (${stats.topProjects.length} featured)</strong></summary>\n\n${projectLinks}\n\n</details>\n` : ''}
-## Contribution stats & activity
+<br />
 
 <div align="center">
+  <img src="./assets/section-activity.svg?v=${cacheKey}" alt="Contribution stats and activity" width="900" />
+  <br />
   <img src="./assets/activity.svg?v=${cacheKey}" alt="Contribution Stats, Calendar, and Recent Activity" width="900" />
 </div>
 
@@ -92,6 +108,7 @@ export async function generateAll({ demo = false, rootDir = ROOT_DIR } = {}) {
     ['languages.svg', renderLanguagesSvg(stats)],
     ['projects.svg', renderProjectsSvg(stats)],
     ['activity.svg', renderActivitySvg(stats)],
+    ...SECTION_SIGNS.map((sign) => [sign.file, renderSectionSignSvg(sign)]),
   ];
 
   await Promise.all(

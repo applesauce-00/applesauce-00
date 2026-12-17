@@ -1,9 +1,8 @@
 /**
- * Ranked Languages SVG generator in the warm Apple Farm theme (#5bc276 green & #bd2d37 red).
+ * Ranked Languages SVG generator in the warm Apple Farm theme (clean percentage-only layout).
  */
 
 import { THEME, esc, renderCardShell } from './theme.mjs';
-import { formatBytes } from '../stats.mjs';
 
 export function renderLanguagesSvg(stats) {
   const languages = stats.languages || [];
@@ -58,27 +57,22 @@ export function renderLanguagesSvg(stats) {
                     ? '#f08a90'
                     : THEME.textSecondary;
 
-            const trackX = 248;
-            const trackW = 390;
-            const fillW = Math.max(6, (lang.percentage / 100) * trackW);
-            const splitParts = [];
-            if (lang.ownedRepos > 0) splitParts.push(`${lang.ownedRepos} owned`);
-            if (lang.collabRepos > 0) splitParts.push(`${lang.collabRepos} collab`);
-            const repoMeta = splitParts.join(' • ') || `${lang.repoCount} repos`;
+            const trackLocalX = 212;
+            const trackW = 540;
+            const fillW = Math.max(8, (lang.percentage / 100) * trackW);
 
             return `
               <g transform="translate(38, ${y})">
-                <rect x="0" y="4" width="38" height="24" rx="7" fill="${rankBadgeFill}" stroke="${rankBadgeStroke}" stroke-width="1.1" />
-                <text x="19" y="20.5" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="${rankTextColor}">#${lang.rank}</text>
+                <rect x="0" y="4" width="40" height="24" rx="8" fill="${rankBadgeFill}" stroke="${rankBadgeStroke}" stroke-width="1.2" />
+                <text x="20" y="20.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="${rankTextColor}">#${lang.rank}</text>
 
                 <circle cx="58" cy="16" r="5.5" fill="${esc(lang.color)}" />
-                <text x="72" y="21" class="sans" font-size="14.5" font-weight="700" fill="${THEME.textPrimary}">${esc(lang.name)}</text>
+                <text x="72" y="21" class="sans" font-size="15" font-weight="700" fill="${THEME.textPrimary}">${esc(lang.name)}</text>
 
-                <rect x="${trackX - 38}" y="10" width="${trackW}" height="12" rx="6" fill="#0d1c11" stroke="#2a5435" stroke-width="1" />
-                <rect x="${trackX - 38}" y="10" width="${fillW.toFixed(1)}" height="12" rx="6" fill="${esc(lang.color)}" fill-opacity="0.92" />
+                <rect x="${trackLocalX}" y="10" width="${trackW}" height="12" rx="6" fill="#0d1c11" stroke="#2a5435" stroke-width="1" />
+                <rect x="${trackLocalX}" y="10" width="${fillW.toFixed(1)}" height="12" rx="6" fill="${esc(lang.color)}" fill-opacity="0.94" />
 
-                <text x="${trackX + trackW - 22}" y="20.5" class="mono" font-size="13" font-weight="700" fill="${THEME.textPrimary}">${lang.percentage.toFixed(1)}%</text>
-                <text x="${width - 76}" y="20.5" text-anchor="end" class="mono" font-size="11.5" fill="${THEME.textMuted}">${esc(formatBytes(lang.bytes))} • ${esc(repoMeta)}</text>
+                <text x="${width - 76}" y="21" text-anchor="end" class="sans" font-size="14.5" font-weight="700" fill="${THEME.textPrimary}">${lang.percentage.toFixed(1)}%</text>
               </g>
             `;
           })
@@ -93,8 +87,8 @@ export function renderLanguagesSvg(stats) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Ranked Languages">
   ${renderCardShell({ idPrefix: 'lang', width, height, extraDefs })}
 
-  <text x="38" y="44" class="mono" font-size="12" font-weight="700" letter-spacing="1.8" fill="${THEME.green}">LANGUAGE HARVEST • RANKED</text>
-  <text x="${width - 38}" y="44" text-anchor="end" class="sans" font-size="12" fill="${THEME.textMuted}">Across owned &amp; collaborator repositories</text>
+  <text x="38" y="45" class="display" font-size="14.5" letter-spacing="0.8" fill="${THEME.green}">LANGUAGE HARVEST • RANKED</text>
+  <text x="${width - 38}" y="45" text-anchor="end" class="sans" font-size="12.5" font-weight="500" fill="${THEME.textMuted}">Across owned &amp; collaborator repositories</text>
 
   <rect x="${barX}" y="${barY}" width="${barW}" height="12" rx="6" fill="#0e1e13" />
   <g clip-path="url(#lang-bar-clip)">
@@ -103,7 +97,7 @@ export function renderLanguagesSvg(stats) {
 
   ${rowsMarkup}
 
-  <text x="38" y="${height - 20}" class="mono" font-size="10.5" fill="${THEME.textMuted}">Ranked by total code bytes across active orchard projects</text>
+  <text x="38" y="${height - 20}" class="sans" font-size="11" font-weight="500" fill="${THEME.textMuted}">Ranked across active orchard projects</text>
 </svg>
 `;
 }

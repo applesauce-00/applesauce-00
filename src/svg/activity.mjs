@@ -60,7 +60,7 @@ export function renderActivitySvg(stats) {
         <g transform="translate(${x}, 68)">
           <rect x="0" y="0" width="${tileW}" height="62" rx="10" fill="#0f2014" stroke="${THEME.panelBorder}" stroke-width="1" />
           <text x="12" y="21" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="${THEME.textMuted}">${esc(m.label)}</text>
-          <text x="12" y="48" class="sans" font-size="22" font-weight="800" fill="${m.accent}">${esc(m.value)}</text>
+          <text x="12" y="48" class="display" font-size="22" fill="${m.accent}">${esc(m.value)}</text>
         </g>
       `;
     })
@@ -134,7 +134,7 @@ export function renderActivitySvg(stats) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Contribution Calendar and Activity">
   ${renderCardShell({ idPrefix: 'act', width, height })}
 
-  <text x="38" y="44" class="mono" font-size="12" font-weight="700" letter-spacing="1.8" fill="${THEME.green}">CONTRIBUTION STATS &amp; CALENDAR</text>
+  <text x="38" y="45" class="display" font-size="14.5" letter-spacing="0.8" fill="${THEME.green}">CONTRIBUTION STATS &amp; CALENDAR</text>
   <text x="${width - 38}" y="44" text-anchor="end" class="mono" font-size="11.5" fill="${THEME.textMuted}">${esc(totals.activeDays)} active days • busiest: ${esc(totals.busiestDay?.count || 0)}</text>
 
   ${tilesMarkup}
@@ -151,7 +151,7 @@ export function renderActivitySvg(stats) {
   <text x="826" y="295" class="mono" font-size="10" fill="${THEME.textMuted}">More</text>
 
   <!-- Recent Activity -->
-  <text x="38" y="330" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="${THEME.green}">RECENT ORCHARD ACTIVITY</text>
+  <text x="38" y="330" class="display" font-size="13" letter-spacing="0.6" fill="${THEME.green}">RECENT ORCHARD ACTIVITY</text>
   ${recentMarkup}
 
   <text x="${width - 38}" y="${height - 16}" text-anchor="end" class="mono" font-size="10.5" fill="${THEME.textMuted}">Updated ${esc(formatUtcTimestamp(stats.generatedAt))}</text>

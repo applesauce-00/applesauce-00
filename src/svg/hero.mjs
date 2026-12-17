@@ -131,6 +131,15 @@ export function renderHeroSvg(stats, config) {
   const avatarCx = 104;
   const avatarCy = Math.round(height / 2);
 
+  // Segmental arched window shape (flat bottom, straight vertical sides, gentle arched top) matching Image 8
+  const archLeft = avatarCx - 54;
+  const archRight = avatarCx + 54;
+  const archBottom = avatarCy + 58;
+  const archShoulderY = avatarCy - 36;
+  const archControlY = avatarCy - 72;
+  const archPath = `M ${archLeft} ${archShoulderY} Q ${avatarCx} ${archControlY} ${archRight} ${archShoulderY} L ${archRight} ${archBottom} L ${archLeft} ${archBottom} Z`;
+  const innerArchPath = `M ${archLeft + 3} ${archShoulderY + 2} Q ${avatarCx} ${archControlY + 4} ${archRight - 3} ${archShoulderY + 2} L ${archRight - 3} ${archBottom - 3} L ${archLeft + 3} ${archBottom - 3} Z`;
+
   const heroLangs = (stats.languages || []).slice(0, config.maxHeroLanguages || 4);
   const pillY = hasBio ? 170 : 150;
 
@@ -153,13 +162,8 @@ export function renderHeroSvg(stats, config) {
 
   const extraDefs = `
     <clipPath id="hero-avatar-clip">
-      <circle cx="${avatarCx}" cy="${avatarCy}" r="52" />
+      <path d="${archPath}" />
     </clipPath>
-    <linearGradient id="hero-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${THEME.green}" />
-      <stop offset="55%" stop-color="#88d99c" />
-      <stop offset="100%" stop-color="${THEME.red}" />
-    </linearGradient>
     <linearGradient id="hero-apple-grad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="${THEME.red}" />
       <stop offset="65%" stop-color="#d9464f" />
@@ -178,8 +182,8 @@ export function renderHeroSvg(stats, config) {
   `;
 
   const avatarMarkup = stats.profile.avatarDataUri
-    ? `<image href="${esc(stats.profile.avatarDataUri)}" x="${avatarCx - 52}" y="${avatarCy - 52}" width="104" height="104" clip-path="url(#hero-avatar-clip)" preserveAspectRatio="xMidYMid slice" />`
-    : renderFallbackAppleAvatar(avatarCx, avatarCy);
+    ? `<image href="${esc(stats.profile.avatarDataUri)}" x="${archLeft}" y="${archShoulderY - 22}" width="${archRight - archLeft}" height="${archBottom - (archShoulderY - 22)}" clip-path="url(#hero-avatar-clip)" preserveAspectRatio="xMidYMid slice" />`
+    : `<g clip-path="url(#hero-avatar-clip)">${renderFallbackAppleAvatar(avatarCx, avatarCy + 4)}</g>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(stats.profile.displayName)} Apple Farm Profile Banner">
   ${renderCardShell({ idPrefix: 'hero', width, height, extraDefs, showMeadowBackdrop: false })}
@@ -191,14 +195,15 @@ export function renderHeroSvg(stats, config) {
   <path d="M 188 46 Q 315 28 430 48" fill="none" stroke="${THEME.green}" stroke-opacity="0.35" stroke-width="1.3" />
   <path d="M 430 48 C 436 42 444 43 445 48 C 440 52 434 51 430 48 Z" fill="${THEME.green}" fill-opacity="0.65" />
 
-  <!-- Avatar -->
-  <circle cx="${avatarCx}" cy="${avatarCy}" r="56" fill="none" stroke="url(#hero-ring-grad)" stroke-width="2.8" />
-  <circle cx="${avatarCx}" cy="${avatarCy}" r="61" fill="none" stroke="${THEME.green}" stroke-opacity="0.28" stroke-width="1" />
+  <!-- Arched Window Avatar Frame in solid #bd2d37 -->
+  <path d="${archPath}" fill="#141e17" />
   ${avatarMarkup}
+  <path d="${innerArchPath}" fill="none" stroke="#e05b64" stroke-opacity="0.38" stroke-width="1.2" />
+  <path d="${archPath}" fill="none" stroke="${THEME.red}" stroke-width="4.5" stroke-linejoin="round" />
 
   <!-- Identity & Tagline -->
-  <text x="186" y="54" class="mono" font-size="14" font-weight="700" letter-spacing="0.6" fill="${THEME.green}">@${esc(stats.profile.username)}</text>
-  <text x="186" y="96" class="sans" font-size="37" font-weight="800" fill="${THEME.textPrimary}">${esc(stats.profile.displayName)}</text>
+  <text x="186" y="54" class="sans" font-size="14.5" font-weight="700" letter-spacing="0.4" fill="${THEME.green}">@${esc(stats.profile.username)}</text>
+  <text x="186" y="96" class="display" font-size="37" fill="${THEME.textPrimary}">${esc(stats.profile.displayName)}</text>
   <text x="186" y="125" class="sans" font-size="16" font-weight="500" fill="${THEME.textSecondary}">${esc(truncate(stats.profile.tagline, 66))}</text>
   ${
     hasBio

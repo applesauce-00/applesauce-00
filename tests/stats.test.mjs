@@ -11,6 +11,7 @@ import { renderAppleTreeSvg } from '../src/svg/apple-tree.mjs';
 import { renderLanguagesSvg } from '../src/svg/languages.mjs';
 import { renderProjectsSvg } from '../src/svg/projects.mjs';
 import { renderActivitySvg } from '../src/svg/activity.mjs';
+import { renderSectionSignSvg } from '../src/svg/section-sign.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -142,22 +143,30 @@ test('SVG renderers generate valid XML-safe cards with no NaN or undefined value
     renderLanguagesSvg(stats),
     renderProjectsSvg(stats),
     renderActivitySvg(stats),
+    renderSectionSignSvg({ id: 'orchard', title: 'The orchard I grew this year' }),
   ];
 
   for (const svg of svgs) {
+    const markupOnly = svg.replace(/data:font\/woff2;base64,[A-Za-z0-9+/=]+/g, 'data:font/woff2;base64,...');
     assert.ok(svg.startsWith('<svg '), 'SVG should start with <svg');
     assert.ok(svg.trim().endsWith('</svg>'), 'SVG should end with </svg>');
-    assert.equal(svg.includes('NaN'), false, 'SVG must not contain NaN');
-    assert.equal(svg.includes('undefined'), false, 'SVG must not contain undefined');
+    assert.equal(markupOnly.includes('NaN'), false, 'SVG must not contain NaN');
+    assert.equal(markupOnly.includes('undefined'), false, 'SVG must not contain undefined');
+    assert.ok(svg.includes("font-family: 'Rowdies'"), 'SVG should embed friendly Rowdies font');
   }
 
   assert.ok(svgs[0].includes('Kirby Sedoro'));
   assert.ok(svgs[0].includes('APPLE FARM'));
   assert.equal(svgs[0].includes('APPLE FARM LIVE'), false);
   assert.ok(svgs[0].includes('One commit a day keeps the bugs away.'));
+  assert.ok(svgs[0].includes('stroke="#bd2d37"'));
   assert.ok(svgs[1].includes('ORCHARD CONTRIBUTIONS'));
   assert.ok(svgs[1].includes('BOUNTIFUL HARVEST'));
   assert.ok(svgs[2].includes('#1'));
+  assert.ok(svgs[2].includes('%'));
+  assert.equal(svgs[2].includes(' KB'), false, 'Languages card should not display KB');
+  assert.equal(svgs[2].includes('• 1 collab'), false, 'Languages card should not display owned/collab counts');
   assert.ok(svgs[3].includes('Jomarnask/ClassroomReservation'));
   assert.ok(svgs[4].includes('CONTRIBUTION STATS'));
+  assert.ok(svgs[5].includes('THE ORCHARD I GREW THIS YEAR'));
 });

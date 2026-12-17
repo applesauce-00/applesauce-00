@@ -322,8 +322,8 @@ export function renderAppleTreeSvg(stats) {
   </g>
 
   <!-- Left stats column -->
-  <text x="42" y="58" class="mono" font-size="12" font-weight="700" letter-spacing="2" fill="${THEME.green}">ORCHARD CONTRIBUTIONS</text>
-  <text x="42" y="114" class="sans" font-size="54" font-weight="800" fill="${THEME.textPrimary}">${esc(totals.totalContributions)}</text>
+  <text x="42" y="58" class="display" font-size="14" letter-spacing="0.8" fill="${THEME.green}">ORCHARD CONTRIBUTIONS</text>
+  <text x="42" y="116" class="display" font-size="54" fill="${THEME.textPrimary}">${esc(totals.totalContributions)}</text>
   <text x="42" y="140" class="sans" font-size="15.5" font-weight="500" fill="${THEME.textSecondary}">contributions in the last year</text>
 
   <g transform="translate(42, 174)">

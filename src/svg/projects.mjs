@@ -85,7 +85,7 @@ export function renderProjectsSvg(stats) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Top Projects and Collaborator Contributions">
   ${renderCardShell({ idPrefix: 'proj', width, height })}
 
-  <text x="38" y="44" class="mono" font-size="12" font-weight="700" letter-spacing="1.8" fill="${THEME.green}">TOP ORCHARD PROJECTS</text>
+  <text x="38" y="45" class="display" font-size="14.5" letter-spacing="0.8" fill="${THEME.green}">TOP ORCHARD PROJECTS</text>
 
   <!-- Legend -->
   <g transform="translate(650, 27)">

@@ -1,7 +1,29 @@
 /**
- * Unified Apple Farm & Orchard theme utilities for all SVG cards.
+ * Unified Apple Farm & Orchard theme utilities with embedded friendly fonts (Rowdies + Rubik).
  * Primary orchard green: #5bc276 | Primary apple red: #bd2d37
  */
+
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const FONTS_DIR = path.resolve(__dirname, '..', 'fonts');
+
+function loadFontBase64(fileName) {
+  try {
+    return readFileSync(path.join(FONTS_DIR, fileName)).toString('base64');
+  } catch {
+    return '';
+  }
+}
+
+const FONT_DATA = {
+  rowdies700: loadFontBase64('rowdies-700.woff2'),
+  rubik500: loadFontBase64('rubik-500.woff2'),
+  rubik700: loadFontBase64('rubik-700.woff2'),
+};
 
 export const THEME = {
   bgStart: '#0e1b12',
@@ -25,9 +47,42 @@ export const THEME = {
   woodDark: '#472a16',
   gold: '#f2c14e',
   goldDeep: '#c28b22',
-  fontSans: "'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif",
-  fontMono: "'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace",
+  fontDisplay: "'Rowdies', 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif",
+  fontSans: "'Rubik', 'Trebuchet MS', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  fontMono: "'Rubik', 'Trebuchet MS', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 };
+
+export function renderFontFaces({ includeDisplay = true, includeBody = true } = {}) {
+  const rules = [];
+  if (includeDisplay && FONT_DATA.rowdies700) {
+    rules.push(`
+    @font-face {
+      font-family: 'Rowdies';
+      font-style: normal;
+      font-weight: 700;
+      src: url(data:font/woff2;base64,${FONT_DATA.rowdies700}) format('woff2');
+    }`);
+  }
+  if (includeBody && FONT_DATA.rubik500) {
+    rules.push(`
+    @font-face {
+      font-family: 'Rubik';
+      font-style: normal;
+      font-weight: 500;
+      src: url(data:font/woff2;base64,${FONT_DATA.rubik500}) format('woff2');
+    }`);
+  }
+  if (includeBody && FONT_DATA.rubik700) {
+    rules.push(`
+    @font-face {
+      font-family: 'Rubik';
+      font-style: normal;
+      font-weight: 700;
+      src: url(data:font/woff2;base64,${FONT_DATA.rubik700}) format('woff2');
+    }`);
+  }
+  return rules.join('\n');
+}
 
 export function esc(value) {
   return String(value ?? '')
@@ -56,7 +111,7 @@ export function formatUtcTimestamp(isoString) {
 }
 
 /**
- * Render shared SVG `<defs>` gradients and rounded dark Apple Farm card background.
+ * Render shared SVG `<defs>` gradients, embedded friendly fonts, and rounded Apple Farm card background.
  */
 export function renderCardShell({ idPrefix, width, height, extraDefs = '', extraStyles = '', showMeadowBackdrop = true }) {
   return `
@@ -85,8 +140,10 @@ export function renderCardShell({ idPrefix, width, height, extraDefs = '', extra
     ${extraDefs}
   </defs>
   <style>
+    ${renderFontFaces({ includeDisplay: true, includeBody: true })}
+    .display { font-family: ${THEME.fontDisplay}; font-weight: 700; }
     .sans { font-family: ${THEME.fontSans}; }
-    .mono { font-family: ${THEME.fontMono}; }
+    .mono { font-family: ${THEME.fontSans}; }
     ${extraStyles}
   </style>
   <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-bg)" stroke="url(#${idPrefix}-border)" stroke-width="1.6" />
