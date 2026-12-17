@@ -18,9 +18,9 @@
       <stop offset="100%" stop-color="#0e1b12" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="proj-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5bc276" stop-opacity="0.85" />
-      <stop offset="50%" stop-color="#2e5e3a" />
-      <stop offset="100%" stop-color="#bd2d37" stop-opacity="0.72" />
+      <stop offset="0%" stop-color="#5bc276" stop-opacity="0.92" />
+      <stop offset="50%" stop-color="#f2c14e" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#bd2d37" stop-opacity="0.9" />
     </linearGradient>
     
   </defs>
