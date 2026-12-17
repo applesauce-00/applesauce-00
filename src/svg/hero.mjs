@@ -1,5 +1,5 @@
 /**
- * Hero Banner SVG generator matching the dark-teal profile card in the reference design.
+ * Hero Banner SVG generator with scenic Apple Farm background (barn, orchard trees, fence, rolling hills).
  */
 
 import { THEME, esc, truncate, renderCardShell } from './theme.mjs';
@@ -7,20 +7,119 @@ import { THEME, esc, truncate, renderCardShell } from './theme.mjs';
 function renderFallbackAppleAvatar(cx, cy) {
   return `
     <g transform="translate(${cx}, ${cy})">
-      <circle cx="0" cy="0" r="52" fill="#091d22" />
-      <path d="M-2,-34 C2,-43 12,-46 18,-42 C13,-35 7,-32 -2,-34 Z" fill="#34d399" />
-      <path d="M-2,-30 C-1,-38 2,-43 5,-46" stroke="#a16207" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      <circle cx="0" cy="0" r="52" fill="#102115" />
+      <path d="M-2,-34 C2,-43 12,-46 18,-42 C13,-35 7,-32 -2,-34 Z" fill="${THEME.green}" />
+      <path d="M-2,-30 C-1,-38 2,-43 5,-46" stroke="${THEME.woodLight}" stroke-width="3.5" stroke-linecap="round" fill="none" />
       <path d="M-24,-14 C-32,-2 -28,22 -14,32 C-6,37 -1,33 0,33 C1,33 7,37 15,32 C29,22 32,-2 24,-14 C18,-23 6,-23 0,-18 C-6,-23 -18,-23 -24,-14 Z" fill="url(#hero-apple-grad)" />
-      <!-- Glasses -->
-      <rect x="-22" y="-12" width="18" height="14" rx="4" fill="#07181c" stroke="#f0fdfa" stroke-width="2.4" />
-      <rect x="4" y="-12" width="18" height="14" rx="4" fill="#07181c" stroke="#f0fdfa" stroke-width="2.4" />
-      <line x1="-4" y1="-6" x2="4" y2="-6" stroke="#f0fdfa" stroke-width="2.4" />
-      <circle cx="-13" cy="-5" r="2.6" fill="#5eead4" />
-      <circle cx="13" cy="-5" r="2.6" fill="#5eead4" />
-      <!-- Pixel drip accent -->
-      <rect x="-15" y="25" width="6" height="12" rx="2" fill="#fb923c" />
-      <rect x="-3" y="28" width="5" height="14" rx="2" fill="#fbbf24" />
-      <rect x="9" y="24" width="6" height="10" rx="2" fill="#f97316" />
+      <rect x="-22" y="-12" width="18" height="14" rx="4" fill="#111d14" stroke="#f5faf2" stroke-width="2.4" />
+      <rect x="4" y="-12" width="18" height="14" rx="4" fill="#111d14" stroke="#f5faf2" stroke-width="2.4" />
+      <line x1="-4" y1="-6" x2="4" y2="-6" stroke="#f5faf2" stroke-width="2.4" />
+      <circle cx="-13" cy="-5" r="2.6" fill="${THEME.green}" />
+      <circle cx="13" cy="-5" r="2.6" fill="${THEME.green}" />
+      <rect x="-15" y="25" width="6" height="12" rx="2" fill="#f59e0b" />
+      <rect x="-3" y="28" width="5" height="14" rx="2" fill="${THEME.gold}" />
+      <rect x="9" y="24" width="6" height="10" rx="2" fill="#ea580c" />
+    </g>
+  `;
+}
+
+function renderMiniFarmTree(x, y, scale = 1) {
+  return `
+    <g transform="translate(${x}, ${y}) scale(${scale})">
+      <rect x="-4" y="0" width="8" height="30" rx="2" fill="${THEME.wood}" />
+      <path d="M -2 8 L -11 -2 M 2 10 L 11 0" stroke="${THEME.wood}" stroke-width="3" stroke-linecap="round" />
+      <circle cx="-13" cy="-8" r="15" fill="#357d47" />
+      <circle cx="13" cy="-7" r="14" fill="#2e6e3e" />
+      <circle cx="0" cy="-18" r="18" fill="${THEME.green}" />
+      <circle cx="-4" cy="-21" r="11" fill="#74d18b" fill-opacity="0.35" />
+      <!-- Crisp orchard apples -->
+      <circle cx="-11" cy="-9" r="3.1" fill="${THEME.red}" />
+      <circle cx="3" cy="-20" r="3.3" fill="${THEME.red}" />
+      <circle cx="12" cy="-7" r="2.9" fill="${THEME.red}" />
+      <circle cx="-2" cy="-6" r="2.8" fill="${THEME.redLight}" />
+    </g>
+  `;
+}
+
+function renderAppleFarmBackdrop(width, height) {
+  // Wooden fence posts & rails along the right-hand pasture slope
+  const fencePosts = [512, 548, 584, 620, 656, 692, 728, 764, 800, 836, 872]
+    .map((px, i) => {
+      const py = 166 - Math.sin(i * 0.45) * 4;
+      return `<rect x="${px}" y="${py.toFixed(1)}" width="4" height="22" rx="1" fill="#6e4326" />`;
+    })
+    .join('\n      ');
+
+  return `
+    <g clip-path="url(#hero-card-clip)">
+      <!-- Warm orchard dusk sky & harvest glow on the right -->
+      <circle cx="752" cy="74" r="72" fill="url(#hero-farm-sun)" />
+      <circle cx="752" cy="74" r="22" fill="#f7d57c" fill-opacity="0.22" />
+
+      <!-- Soft orchard clouds -->
+      <g fill="#5bc276" fill-opacity="0.09">
+        <ellipse cx="628" cy="52" rx="38" ry="10" />
+        <ellipse cx="652" cy="48" rx="24" ry="8" />
+        <ellipse cx="826" cy="44" rx="34" ry="9" />
+      </g>
+
+      <!-- Far rolling orchard hill -->
+      <path d="M 380 ${height} Q 545 112 718 134 T ${width + 20} 118 L ${width + 20} ${height} Z" fill="#1b3e24" />
+      <path d="M 380 ${height} Q 545 112 718 134 T ${width + 20} 118" fill="none" stroke="${THEME.green}" stroke-opacity="0.28" stroke-width="1.4" />
+
+      <!-- Rustic Red Apple Barn on the hill -->
+      <g transform="translate(658, 86)">
+        <!-- Silo beside barn -->
+        <rect x="64" y="8" width="20" height="44" rx="2" fill="#8b5a34" />
+        <path d="M 63 10 Q 74 -4 85 10 Z" fill="#a86f42" />
+        <line x1="64" y1="22" x2="84" y2="22" stroke="#5d381e" stroke-width="1" />
+        <line x1="64" y1="34" x2="84" y2="34" stroke="#5d381e" stroke-width="1" />
+        <!-- Barn body -->
+        <polygon points="6,24 34,4 62,24 62,54 6,54" fill="${THEME.red}" />
+        <!-- Gambrel barn roof -->
+        <polyline points="1,26 16,11 34,2 52,11 67,26" fill="none" stroke="#f5faf2" stroke-opacity="0.88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <polygon points="4,25 17,12 34,4 51,12 64,25 60,27 34,8 8,27" fill="${THEME.redDeep}" />
+        <!-- Warm loft window -->
+        <rect x="29" y="15" width="10" height="9" rx="1.5" fill="${THEME.gold}" fill-opacity="0.88" stroke="#f5faf2" stroke-width="1" />
+        <!-- Classic white X barn doors -->
+        <rect x="21" y="31" width="26" height="23" fill="#9c222a" stroke="#f5faf2" stroke-opacity="0.85" stroke-width="1.4" />
+        <line x1="34" y1="31" x2="34" y2="54" stroke="#f5faf2" stroke-opacity="0.85" stroke-width="1.3" />
+        <line x1="21" y1="31" x2="34" y2="54" stroke="#f5faf2" stroke-opacity="0.65" stroke-width="1.1" />
+        <line x1="34" y1="31" x2="21" y2="54" stroke="#f5faf2" stroke-opacity="0.65" stroke-width="1.1" />
+        <line x1="34" y1="31" x2="47" y2="54" stroke="#f5faf2" stroke-opacity="0.65" stroke-width="1.1" />
+        <line x1="47" y1="31" x2="34" y2="54" stroke="#f5faf2" stroke-opacity="0.65" stroke-width="1.1" />
+      </g>
+
+      <!-- Mid-ground orchard pasture hill -->
+      <path d="M 310 ${height} Q 520 140 725 154 T ${width + 20} 146 L ${width + 20} ${height} Z" fill="#234f2f" />
+      <path d="M 310 ${height} Q 520 140 725 154 T ${width + 20} 146" fill="none" stroke="${THEME.green}" stroke-opacity="0.45" stroke-width="1.5" />
+
+      <!-- Orchard Apple Trees flanking the barn -->
+      ${renderMiniFarmTree(586, 134, 1.05)}
+      ${renderMiniFarmTree(786, 128, 1.15)}
+      ${renderMiniFarmTree(854, 138, 0.92)}
+
+      <!-- Wooden pasture fence -->
+      <path d="M 510 173 Q 690 165 886 170" fill="none" stroke="#8b5a34" stroke-width="2.2" />
+      <path d="M 510 181 Q 690 173 886 178" fill="none" stroke="#6e4326" stroke-width="2" />
+      ${fencePosts}
+
+      <!-- Foreground lush green orchard slope -->
+      <path d="M 0 ${height - 22} Q 250 ${height - 46} 535 ${height - 26} T ${width} ${height - 34} L ${width} ${height} L 0 ${height} Z" fill="#15311d" />
+      <path d="M 420 ${height} Q 660 ${height - 42} ${width} ${height - 24} L ${width} ${height} Z" fill="#1d4428" />
+      <path d="M 420 ${height} Q 660 ${height - 42} ${width} ${height - 24}" fill="none" stroke="${THEME.green}" stroke-opacity="0.55" stroke-width="1.4" />
+
+      <!-- Basket / apples resting in foreground grass -->
+      <g transform="translate(744, ${height - 26})">
+        <rect x="-11" y="2" width="22" height="12" rx="3" fill="#8b5a34" stroke="#5d381e" stroke-width="1" />
+        <line x1="-11" y1="8" x2="11" y2="8" stroke="#5d381e" stroke-width="1" />
+        <circle cx="-5" cy="1" r="3.8" fill="${THEME.red}" />
+        <circle cx="1" cy="-1" r="4" fill="${THEME.redLight}" />
+        <circle cx="6" cy="1.5" r="3.6" fill="${THEME.red}" />
+      </g>
+
+      <!-- Soft left-side readability gradient so text & avatar stay crisp -->
+      <rect x="0" y="0" width="600" height="${height}" fill="url(#hero-readability)" />
     </g>
   `;
 }
@@ -28,22 +127,22 @@ function renderFallbackAppleAvatar(cx, cy) {
 export function renderHeroSvg(stats, config) {
   const width = 900;
   const hasBio = Boolean(stats.profile.bio && stats.profile.bio.trim());
-  const height = hasBio ? 240 : 218;
+  const height = hasBio ? 242 : 222;
   const avatarCx = 104;
   const avatarCy = Math.round(height / 2);
 
   const heroLangs = (stats.languages || []).slice(0, config.maxHeroLanguages || 4);
-  const pillY = hasBio ? 168 : 148;
+  const pillY = hasBio ? 170 : 150;
 
   let pillX = 186;
   const pillsMarkup = heroLangs
     .map((lang) => {
       const label = esc(lang.name);
-      const pillW = Math.max(76, Math.round(lang.name.length * 8.5 + 38));
+      const pillW = Math.max(78, Math.round(lang.name.length * 8.5 + 38));
       const markup = `
         <g transform="translate(${pillX}, ${pillY})">
-          <rect x="0" y="0" width="${pillW}" height="30" rx="15" fill="#072226" fill-opacity="0.9" stroke="#246c71" stroke-width="1.2" />
-          <circle cx="16" cy="15" r="4.5" fill="${esc(lang.color || THEME.tealMid)}" />
+          <rect x="0" y="0" width="${pillW}" height="30" rx="15" fill="#102316" fill-opacity="0.92" stroke="${THEME.green}" stroke-opacity="0.55" stroke-width="1.2" />
+          <circle cx="16" cy="15" r="4.5" fill="${esc(lang.color || THEME.green)}" />
           <text x="27" y="19.5" class="sans" font-size="12.5" font-weight="600" fill="${THEME.textPrimary}">${label}</text>
         </g>
       `;
@@ -57,14 +156,24 @@ export function renderHeroSvg(stats, config) {
       <circle cx="${avatarCx}" cy="${avatarCy}" r="52" />
     </clipPath>
     <linearGradient id="hero-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5eead4" />
-      <stop offset="65%" stop-color="#2dd4bf" />
-      <stop offset="100%" stop-color="#fb7185" />
+      <stop offset="0%" stop-color="${THEME.green}" />
+      <stop offset="55%" stop-color="#88d99c" />
+      <stop offset="100%" stop-color="${THEME.red}" />
     </linearGradient>
     <linearGradient id="hero-apple-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ef4444" />
-      <stop offset="60%" stop-color="#f97316" />
-      <stop offset="100%" stop-color="#fbbf24" />
+      <stop offset="0%" stop-color="${THEME.red}" />
+      <stop offset="65%" stop-color="#d9464f" />
+      <stop offset="100%" stop-color="${THEME.gold}" />
+    </linearGradient>
+    <radialGradient id="hero-farm-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${THEME.gold}" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="${THEME.green}" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="${THEME.bgStart}" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hero-readability" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${THEME.bgStart}" stop-opacity="0.86" />
+      <stop offset="68%" stop-color="${THEME.bgStart}" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="${THEME.bgStart}" stop-opacity="0" />
     </linearGradient>
   `;
 
@@ -72,26 +181,23 @@ export function renderHeroSvg(stats, config) {
     ? `<image href="${esc(stats.profile.avatarDataUri)}" x="${avatarCx - 52}" y="${avatarCy - 52}" width="104" height="104" clip-path="url(#hero-avatar-clip)" preserveAspectRatio="xMidYMid slice" />`
     : renderFallbackAppleAvatar(avatarCx, avatarCy);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(stats.profile.displayName)} GitHub Profile Banner">
-  ${renderCardShell({ idPrefix: 'hero', width, height, extraDefs })}
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(stats.profile.displayName)} Apple Farm Profile Banner">
+  ${renderCardShell({ idPrefix: 'hero', width, height, extraDefs, showMeadowBackdrop: false })}
 
-  <!-- Subtle concentric radar rings on the right (matching reference aesthetic) -->
-  <g opacity="0.16" stroke="#4fd1c5" fill="none">
-    <circle cx="755" cy="110" r="46" stroke-width="1" />
-    <circle cx="755" cy="110" r="78" stroke-width="1" />
-    <circle cx="755" cy="110" r="110" stroke-width="0.9" stroke-dasharray="4 6" />
-  </g>
+  <!-- Apple Farm Scenery Backdrop -->
+  ${renderAppleFarmBackdrop(width, height)}
 
-  <!-- Subtle top-arc flourish above username -->
-  <path d="M 188 46 Q 320 26 445 50" fill="none" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="1.2" />
+  <!-- Subtle leaf branch flourish above username -->
+  <path d="M 188 46 Q 315 28 430 48" fill="none" stroke="${THEME.green}" stroke-opacity="0.35" stroke-width="1.3" />
+  <path d="M 430 48 C 436 42 444 43 445 48 C 440 52 434 51 430 48 Z" fill="${THEME.green}" fill-opacity="0.65" />
 
   <!-- Avatar -->
-  <circle cx="${avatarCx}" cy="${avatarCy}" r="56" fill="none" stroke="url(#hero-ring-grad)" stroke-width="2.6" />
-  <circle cx="${avatarCx}" cy="${avatarCy}" r="61" fill="none" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="1" />
+  <circle cx="${avatarCx}" cy="${avatarCy}" r="56" fill="none" stroke="url(#hero-ring-grad)" stroke-width="2.8" />
+  <circle cx="${avatarCx}" cy="${avatarCy}" r="61" fill="none" stroke="${THEME.green}" stroke-opacity="0.28" stroke-width="1" />
   ${avatarMarkup}
 
   <!-- Identity & Tagline -->
-  <text x="186" y="54" class="mono" font-size="14" font-weight="600" letter-spacing="0.6" fill="${THEME.tealBright}">@${esc(stats.profile.username)}</text>
+  <text x="186" y="54" class="mono" font-size="14" font-weight="700" letter-spacing="0.6" fill="${THEME.green}">@${esc(stats.profile.username)}</text>
   <text x="186" y="96" class="sans" font-size="37" font-weight="800" fill="${THEME.textPrimary}">${esc(stats.profile.displayName)}</text>
   <text x="186" y="125" class="sans" font-size="16" font-weight="500" fill="${THEME.textSecondary}">${esc(truncate(stats.profile.tagline, 66))}</text>
   ${
@@ -103,14 +209,15 @@ export function renderHeroSvg(stats, config) {
   <!-- Auto-ranked top language pills -->
   ${pillsMarkup}
 
-  <!-- Top-right quick badge -->
-  <g transform="translate(718, 30)">
-    <rect x="0" y="0" width="150" height="28" rx="14" fill="#072226" stroke="#216468" stroke-width="1" />
-    <circle cx="15" cy="14" r="4" fill="#ef4444" />
-    <text x="26" y="18" class="mono" font-size="11" font-weight="600" fill="${THEME.tealBright}">ORCHARD LIVE</text>
+  <!-- Top-right Apple Farm Live Badge -->
+  <g transform="translate(716, 26)">
+    <rect x="0" y="0" width="154" height="28" rx="14" fill="#102316" fill-opacity="0.9" stroke="${THEME.green}" stroke-opacity="0.6" stroke-width="1.1" />
+    <circle cx="16" cy="14" r="4.5" fill="${THEME.red}" />
+    <path d="M 16 9 Q 19 6 22 8" stroke="${THEME.green}" stroke-width="1.5" stroke-linecap="round" fill="none" />
+    <text x="29" y="18" class="mono" font-size="11" font-weight="700" fill="${THEME.green}">APPLE FARM LIVE</text>
   </g>
 
-  <text x="${width - 28}" y="${height - 22}" text-anchor="end" class="mono" font-size="10.5" fill="${THEME.textMuted}">applesauce-00 • auto-synced</text>
+  <text x="${width - 28}" y="${height - 14}" text-anchor="end" class="mono" font-size="10.5" fill="${THEME.textSecondary}" fill-opacity="0.78">applesauce-00 • auto-synced</text>
 </svg>
 `;
 }

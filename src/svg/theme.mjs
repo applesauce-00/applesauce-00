@@ -1,27 +1,30 @@
 /**
- * Unified Dark Teal & Orchard Accent theme utilities for all SVG cards.
+ * Unified Apple Farm & Orchard theme utilities for all SVG cards.
+ * Primary orchard green: #5bc276 | Primary apple red: #bd2d37
  */
 
 export const THEME = {
-  bgStart: '#06181b',
-  bgMid: '#0a292d',
-  bgEnd: '#0e373c',
-  panelBg: '#071f23',
-  panelBorder: '#1b585d',
-  cardBorder: '#21676c',
-  textPrimary: '#f0fdfa',
-  textSecondary: '#9ac8c5',
-  textMuted: '#589795',
-  tealBright: '#5eead4',
-  tealMid: '#2dd4bf',
-  tealDark: '#134e4a',
-  emerald: '#10b981',
-  emeraldBright: '#34d399',
-  appleRed: '#ef4444',
-  appleBright: '#fb7185',
-  appleEmber: '#f97316',
-  gold: '#fbbf24',
-  goldDeep: '#d97706',
+  bgStart: '#0e1b12',
+  bgMid: '#15291b',
+  bgEnd: '#1d3824',
+  panelBg: '#102115',
+  panelBorder: '#2f5d3b',
+  cardBorder: '#438555',
+  textPrimary: '#f5faf2',
+  textSecondary: '#c4ddc8',
+  textMuted: '#86ae8e',
+  green: '#5bc276',
+  greenLight: '#88d99c',
+  greenMid: '#3d9654',
+  greenDeep: '#22522f',
+  red: '#bd2d37',
+  redLight: '#e05b64',
+  redDeep: '#7d1b22',
+  wood: '#7a4b2a',
+  woodLight: '#a66b3f',
+  woodDark: '#472a16',
+  gold: '#f2c14e',
+  goldDeep: '#c28b22',
   fontSans: "'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif",
   fontMono: "'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace",
 };
@@ -53,28 +56,31 @@ export function formatUtcTimestamp(isoString) {
 }
 
 /**
- * Render shared SVG `<defs>` gradients and rounded dark-teal card background.
+ * Render shared SVG `<defs>` gradients and rounded dark Apple Farm card background.
  */
-export function renderCardShell({ idPrefix, width, height, extraDefs = '', extraStyles = '' }) {
+export function renderCardShell({ idPrefix, width, height, extraDefs = '', extraStyles = '', showMeadowBackdrop = true }) {
   return `
   <defs>
+    <clipPath id="${idPrefix}-card-clip">
+      <rect x="2" y="2" width="${width - 4}" height="${height - 4}" rx="17" />
+    </clipPath>
     <linearGradient id="${idPrefix}-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${THEME.bgStart}" />
       <stop offset="52%" stop-color="${THEME.bgMid}" />
       <stop offset="100%" stop-color="${THEME.bgEnd}" />
     </linearGradient>
-    <radialGradient id="${idPrefix}-glow-tr" cx="85%" cy="18%" r="55%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#06181b" stop-opacity="0" />
+    <radialGradient id="${idPrefix}-glow-sun" cx="84%" cy="22%" r="54%">
+      <stop offset="0%" stop-color="${THEME.green}" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="${THEME.bgStart}" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="${idPrefix}-glow-bl" cx="15%" cy="88%" r="48%">
-      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#06181b" stop-opacity="0" />
+    <radialGradient id="${idPrefix}-glow-apple" cx="14%" cy="88%" r="48%">
+      <stop offset="0%" stop-color="${THEME.red}" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="${THEME.bgStart}" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="${idPrefix}-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2b7e83" />
-      <stop offset="50%" stop-color="#194e53" />
-      <stop offset="100%" stop-color="#28767b" />
+      <stop offset="0%" stop-color="${THEME.green}" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#2e5e3a" />
+      <stop offset="100%" stop-color="${THEME.red}" stop-opacity="0.72" />
     </linearGradient>
     ${extraDefs}
   </defs>
@@ -83,9 +89,17 @@ export function renderCardShell({ idPrefix, width, height, extraDefs = '', extra
     .mono { font-family: ${THEME.fontMono}; }
     ${extraStyles}
   </style>
-  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-bg)" stroke="url(#${idPrefix}-border)" stroke-width="1.5" />
-  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-glow-tr)" />
-  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-glow-bl)" />
-  <rect x="14" y="14" width="${width - 28}" height="${height - 28}" rx="13" fill="none" stroke="#1b595d" stroke-opacity="0.38" stroke-width="1" />
+  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-bg)" stroke="url(#${idPrefix}-border)" stroke-width="1.6" />
+  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-glow-sun)" />
+  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-glow-apple)" />
+  ${
+    showMeadowBackdrop
+      ? `<g clip-path="url(#${idPrefix}-card-clip)" opacity="0.22">
+          <path d="M 0 ${height - 34} Q ${Math.round(width * 0.25)} ${height - 70} ${Math.round(width * 0.54)} ${height - 40} T ${width} ${height - 52} L ${width} ${height} L 0 ${height} Z" fill="#285835" />
+          <path d="M 0 ${height - 16} Q ${Math.round(width * 0.35)} ${height - 46} ${Math.round(width * 0.72)} ${height - 20} T ${width} ${height - 26} L ${width} ${height} L 0 ${height} Z" fill="#1b3e24" />
+        </g>`
+      : ''
+  }
+  <rect x="13" y="13" width="${width - 26}" height="${height - 26}" rx="13" fill="none" stroke="${THEME.green}" stroke-opacity="0.22" stroke-width="1" />
 `;
 }

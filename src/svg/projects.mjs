@@ -1,5 +1,6 @@
 /**
  * Unified Top Projects & External Developer Contributions Grid SVG generator.
+ * Owner = #5bc276 green | Developer = #bd2d37 apple red
  */
 
 import { THEME, esc, truncate, renderCardShell } from './theme.mjs';
@@ -40,15 +41,15 @@ export function renderProjectsSvg(stats) {
             const isDev = repo.role !== 'Owner';
 
             const badgeW = isDev ? 82 : 64;
-            const badgeBg = isDev ? '#3b1216' : '#092e30';
-            const badgeStroke = isDev ? '#ef4444' : '#2dd4bf';
-            const badgeColor = isDev ? '#fda4af' : '#5eead4';
+            const badgeBg = isDev ? '#3a1216' : '#14321d';
+            const badgeStroke = isDev ? THEME.red : THEME.green;
+            const badgeColor = isDev ? '#f49da3' : '#8ae0a0';
             const badgeLabel = isDev ? 'Developer' : 'Owner';
 
             const titleText = repo.role === 'Owner' ? repo.name : repo.nameWithOwner;
             const [desc1, desc2] = splitDescription(repo.description, 48);
             const langName = repo.primaryLanguage?.name || 'Code';
-            const langColor = repo.primaryLanguage?.color || THEME.tealMid;
+            const langColor = repo.primaryLanguage?.color || THEME.green;
 
             const contribParts = [];
             if ((repo.userCommits || 0) > 0) contribParts.push(`${repo.userCommits} commits`);
@@ -57,25 +58,25 @@ export function renderProjectsSvg(stats) {
 
             return `
               <g transform="translate(${x}, ${y})">
-                <rect x="0" y="0" width="${cardW}" height="${cardH}" rx="12" fill="#071e22" fill-opacity="0.88" stroke="${isDev ? '#3b4e54' : '#1d5b60'}" stroke-width="1.2" />
-                ${isDev ? `<rect x="0" y="14" width="3.5" height="${cardH - 28}" rx="1.75" fill="#ef4444" />` : `<rect x="0" y="14" width="3.5" height="${cardH - 28}" rx="1.75" fill="#2dd4bf" />`}
+                <rect x="0" y="0" width="${cardW}" height="${cardH}" rx="12" fill="#0f2014" fill-opacity="0.9" stroke="${isDev ? '#5e2c31' : '#2d5c3a'}" stroke-width="1.2" />
+                <rect x="0" y="14" width="3.8" height="${cardH - 28}" rx="1.9" fill="${isDev ? THEME.red : THEME.green}" />
 
                 <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="${THEME.textPrimary}">${esc(truncate(titleText, 31))}</text>
 
                 <g transform="translate(${cardW - badgeW - 14}, 14)">
-                  <rect x="0" y="0" width="${badgeW}" height="22" rx="11" fill="${badgeBg}" stroke="${badgeStroke}" stroke-width="1" />
+                  <rect x="0" y="0" width="${badgeW}" height="22" rx="11" fill="${badgeBg}" stroke="${badgeStroke}" stroke-width="1.1" />
                   <text x="${badgeW / 2}" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="${badgeColor}">${badgeLabel}</text>
                 </g>
 
                 <text x="16" y="56" class="sans" font-size="12.2" fill="${THEME.textSecondary}">${esc(desc1)}</text>
                 ${desc2 ? `<text x="16" y="74" class="sans" font-size="12.2" fill="${THEME.textSecondary}">${esc(desc2)}</text>` : ''}
 
-                <line x1="16" y1="92" x2="${cardW - 16}" y2="92" stroke="#184b4f" stroke-opacity="0.7" stroke-width="1" />
+                <line x1="16" y1="92" x2="${cardW - 16}" y2="92" stroke="#295234" stroke-opacity="0.7" stroke-width="1" />
 
                 <circle cx="22" cy="112" r="4.5" fill="${esc(langColor)}" />
                 <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="${THEME.textPrimary}">${esc(langName)}</text>
 
-                <text x="${cardW - 16}" y="116" text-anchor="end" class="mono" font-size="11.5" fill="${isDev ? '#fda4af' : THEME.tealBright}">${esc(contribText)} • ★ ${esc(repo.stars || 0)}</text>
+                <text x="${cardW - 16}" y="116" text-anchor="end" class="mono" font-size="11.5" fill="${isDev ? '#f49da3' : THEME.green}">${esc(contribText)} • ★ ${esc(repo.stars || 0)}</text>
               </g>
             `;
           })
@@ -84,15 +85,15 @@ export function renderProjectsSvg(stats) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Top Projects and Collaborator Contributions">
   ${renderCardShell({ idPrefix: 'proj', width, height })}
 
-  <text x="38" y="44" class="mono" font-size="12" font-weight="700" letter-spacing="1.8" fill="${THEME.tealBright}">TOP ORCHARD PROJECTS</text>
+  <text x="38" y="44" class="mono" font-size="12" font-weight="700" letter-spacing="1.8" fill="${THEME.green}">TOP ORCHARD PROJECTS</text>
 
   <!-- Legend -->
   <g transform="translate(650, 27)">
-    <rect x="0" y="0" width="84" height="22" rx="11" fill="#092e30" stroke="#2dd4bf" stroke-width="1" />
-    <text x="42" y="14.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#5eead4">Owner</text>
+    <rect x="0" y="0" width="84" height="22" rx="11" fill="#14321d" stroke="${THEME.green}" stroke-width="1.1" />
+    <text x="42" y="14.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#8ae0a0">Owner</text>
 
-    <rect x="94" y="0" width="118" height="22" rx="11" fill="#3b1216" stroke="#ef4444" stroke-width="1" />
-    <text x="153" y="14.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#fda4af">Developer Repo</text>
+    <rect x="94" y="0" width="118" height="22" rx="11" fill="#3a1216" stroke="${THEME.red}" stroke-width="1.1" />
+    <text x="153" y="14.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#f49da3">Developer Repo</text>
   </g>
 
   ${cardsMarkup}

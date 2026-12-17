@@ -2,7 +2,7 @@
  * Pure analytics, ranking, and privacy-filtering logic for GitHub profile stats.
  */
 
-const DEFAULT_LANGUAGE_COLOR = '#2dd4bf';
+const DEFAULT_LANGUAGE_COLOR = '#5bc276';
 
 /**
  * Compute contribution totals, active days, busiest day, and streaks from calendar weeks.
