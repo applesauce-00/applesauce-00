@@ -20,7 +20,7 @@ export function renderSectionSignSvg({ id, title }) {
     </linearGradient>
     <linearGradient id="${safeId}-trim" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="${THEME.green}" />
-      <stop offset="55%" stop-color="#8b5a34" />
+      <stop offset="50%" stop-color="${THEME.gold}" />
       <stop offset="100%" stop-color="${THEME.red}" />
     </linearGradient>
     <radialGradient id="${safeId}-apple" cx="35%" cy="30%" r="70%">

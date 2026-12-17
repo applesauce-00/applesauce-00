@@ -133,9 +133,9 @@ export function renderCardShell({ idPrefix, width, height, extraDefs = '', extra
       <stop offset="100%" stop-color="${THEME.bgStart}" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="${idPrefix}-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${THEME.green}" stop-opacity="0.85" />
-      <stop offset="50%" stop-color="#2e5e3a" />
-      <stop offset="100%" stop-color="${THEME.red}" stop-opacity="0.72" />
+      <stop offset="0%" stop-color="${THEME.green}" stop-opacity="0.92" />
+      <stop offset="50%" stop-color="${THEME.gold}" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="${THEME.red}" stop-opacity="0.9" />
     </linearGradient>
     ${extraDefs}
   </defs>

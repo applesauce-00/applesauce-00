@@ -127,23 +127,23 @@ function renderAppleFarmBackdrop(width, height) {
 export function renderHeroSvg(stats, config) {
   const width = 900;
   const hasBio = Boolean(stats.profile.bio && stats.profile.bio.trim());
-  const height = hasBio ? 242 : 222;
-  const avatarCx = 104;
+  const height = hasBio ? 248 : 228;
+  const avatarCx = 103;
   const avatarCy = Math.round(height / 2);
 
-  // Segmental arched window shape (flat bottom, straight vertical sides, gentle arched top) matching Image 8
-  const archLeft = avatarCx - 54;
-  const archRight = avatarCx + 54;
-  const archBottom = avatarCy + 58;
-  const archShoulderY = avatarCy - 36;
-  const archControlY = avatarCy - 72;
+  // Larger (~25% scaled up) segmental arched farmhouse window shape
+  const archLeft = avatarCx - 67;
+  const archRight = avatarCx + 67;
+  const archBottom = avatarCy + 72;
+  const archShoulderY = avatarCy - 45;
+  const archControlY = avatarCy - 90;
   const archPath = `M ${archLeft} ${archShoulderY} Q ${avatarCx} ${archControlY} ${archRight} ${archShoulderY} L ${archRight} ${archBottom} L ${archLeft} ${archBottom} Z`;
-  const innerArchPath = `M ${archLeft + 3} ${archShoulderY + 2} Q ${avatarCx} ${archControlY + 4} ${archRight - 3} ${archShoulderY + 2} L ${archRight - 3} ${archBottom - 3} L ${archLeft + 3} ${archBottom - 3} Z`;
+  const innerArchPath = `M ${archLeft + 3.5} ${archShoulderY + 2.5} Q ${avatarCx} ${archControlY + 4.5} ${archRight - 3.5} ${archShoulderY + 2.5} L ${archRight - 3.5} ${archBottom - 3.5} L ${archLeft + 3.5} ${archBottom - 3.5} Z`;
 
   const heroLangs = (stats.languages || []).slice(0, config.maxHeroLanguages || 4);
-  const pillY = hasBio ? 170 : 150;
+  const pillY = hasBio ? 174 : 154;
 
-  let pillX = 186;
+  let pillX = 200;
   const pillsMarkup = heroLangs
     .map((lang) => {
       const label = esc(lang.name);
@@ -182,8 +182,8 @@ export function renderHeroSvg(stats, config) {
   `;
 
   const avatarMarkup = stats.profile.avatarDataUri
-    ? `<image href="${esc(stats.profile.avatarDataUri)}" x="${archLeft}" y="${archShoulderY - 22}" width="${archRight - archLeft}" height="${archBottom - (archShoulderY - 22)}" clip-path="url(#hero-avatar-clip)" preserveAspectRatio="xMidYMid slice" />`
-    : `<g clip-path="url(#hero-avatar-clip)">${renderFallbackAppleAvatar(avatarCx, avatarCy + 4)}</g>`;
+    ? `<image href="${esc(stats.profile.avatarDataUri)}" x="${archLeft}" y="${archShoulderY - 26}" width="${archRight - archLeft}" height="${archBottom - (archShoulderY - 26)}" clip-path="url(#hero-avatar-clip)" preserveAspectRatio="xMidYMid slice" />`
+    : `<g clip-path="url(#hero-avatar-clip)" transform="translate(${avatarCx}, ${avatarCy + 4}) scale(1.22) translate(${-avatarCx}, ${-(avatarCy + 4)})">${renderFallbackAppleAvatar(avatarCx, avatarCy + 4)}</g>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(stats.profile.displayName)} Apple Farm Profile Banner">
   ${renderCardShell({ idPrefix: 'hero', width, height, extraDefs, showMeadowBackdrop: false })}
@@ -192,22 +192,22 @@ export function renderHeroSvg(stats, config) {
   ${renderAppleFarmBackdrop(width, height)}
 
   <!-- Subtle leaf branch flourish above username -->
-  <path d="M 188 46 Q 315 28 430 48" fill="none" stroke="${THEME.green}" stroke-opacity="0.35" stroke-width="1.3" />
-  <path d="M 430 48 C 436 42 444 43 445 48 C 440 52 434 51 430 48 Z" fill="${THEME.green}" fill-opacity="0.65" />
+  <path d="M 202 48 Q 328 30 444 50" fill="none" stroke="${THEME.green}" stroke-opacity="0.35" stroke-width="1.3" />
+  <path d="M 444 50 C 450 44 458 45 459 50 C 454 54 448 53 444 50 Z" fill="${THEME.green}" fill-opacity="0.65" />
 
-  <!-- Arched Window Avatar Frame in solid #bd2d37 -->
+  <!-- Larger Arched Farmhouse Window Avatar Frame in solid warm wood brown -->
   <path d="${archPath}" fill="#141e17" />
   ${avatarMarkup}
-  <path d="${innerArchPath}" fill="none" stroke="#e05b64" stroke-opacity="0.38" stroke-width="1.2" />
-  <path d="${archPath}" fill="none" stroke="${THEME.red}" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="${innerArchPath}" fill="none" stroke="#b87e50" stroke-opacity="0.52" stroke-width="1.3" />
+  <path d="${archPath}" fill="none" stroke="#8b5a34" stroke-width="5.2" stroke-linejoin="round" />
 
   <!-- Identity & Tagline -->
-  <text x="186" y="54" class="sans" font-size="14.5" font-weight="700" letter-spacing="0.4" fill="${THEME.green}">@${esc(stats.profile.username)}</text>
-  <text x="186" y="96" class="display" font-size="37" fill="${THEME.textPrimary}">${esc(stats.profile.displayName)}</text>
-  <text x="186" y="125" class="sans" font-size="16" font-weight="500" fill="${THEME.textSecondary}">${esc(truncate(stats.profile.tagline, 66))}</text>
+  <text x="200" y="56" class="sans" font-size="14.5" font-weight="700" letter-spacing="0.4" fill="${THEME.green}">@${esc(stats.profile.username)}</text>
+  <text x="200" y="99" class="display" font-size="37" fill="${THEME.textPrimary}">${esc(stats.profile.displayName)}</text>
+  <text x="200" y="128" class="sans" font-size="16" font-weight="500" fill="${THEME.textSecondary}">${esc(truncate(stats.profile.tagline, 66))}</text>
   ${
     hasBio
-      ? `<text x="186" y="149" class="sans" font-size="13" fill="${THEME.textMuted}">${esc(truncate(stats.profile.bio, 78))}</text>`
+      ? `<text x="200" y="152" class="sans" font-size="13" fill="${THEME.textMuted}">${esc(truncate(stats.profile.bio, 78))}</text>`
       : ''
   }
 
