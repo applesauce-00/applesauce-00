@@ -1,23 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="552" viewBox="0 0 900 552" role="img" aria-label="Top Projects and Collaborator Contributions">
   
   <defs>
+    <clipPath id="proj-card-clip">
+      <rect x="2" y="2" width="896" height="548" rx="17" />
+    </clipPath>
     <linearGradient id="proj-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06181b" />
-      <stop offset="52%" stop-color="#0a292d" />
-      <stop offset="100%" stop-color="#0e373c" />
+      <stop offset="0%" stop-color="#0e1b12" />
+      <stop offset="52%" stop-color="#15291b" />
+      <stop offset="100%" stop-color="#1d3824" />
     </linearGradient>
-    <radialGradient id="proj-glow-tr" cx="85%" cy="18%" r="55%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#06181b" stop-opacity="0" />
+    <radialGradient id="proj-glow-sun" cx="84%" cy="22%" r="54%">
+      <stop offset="0%" stop-color="#5bc276" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0e1b12" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="proj-glow-bl" cx="15%" cy="88%" r="48%">
-      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#06181b" stop-opacity="0" />
+    <radialGradient id="proj-glow-apple" cx="14%" cy="88%" r="48%">
+      <stop offset="0%" stop-color="#bd2d37" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0e1b12" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="proj-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2b7e83" />
-      <stop offset="50%" stop-color="#194e53" />
-      <stop offset="100%" stop-color="#28767b" />
+      <stop offset="0%" stop-color="#5bc276" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#2e5e3a" />
+      <stop offset="100%" stop-color="#bd2d37" stop-opacity="0.72" />
     </linearGradient>
     
   </defs>
@@ -26,161 +29,165 @@
     .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; }
     
   </style>
-  <rect x="1" y="1" width="898" height="550" rx="18" fill="url(#proj-bg)" stroke="url(#proj-border)" stroke-width="1.5" />
-  <rect x="1" y="1" width="898" height="550" rx="18" fill="url(#proj-glow-tr)" />
-  <rect x="1" y="1" width="898" height="550" rx="18" fill="url(#proj-glow-bl)" />
-  <rect x="14" y="14" width="872" height="524" rx="13" fill="none" stroke="#1b595d" stroke-opacity="0.38" stroke-width="1" />
+  <rect x="1" y="1" width="898" height="550" rx="18" fill="url(#proj-bg)" stroke="url(#proj-border)" stroke-width="1.6" />
+  <rect x="1" y="1" width="898" height="550" rx="18" fill="url(#proj-glow-sun)" />
+  <rect x="1" y="1" width="898" height="550" rx="18" fill="url(#proj-glow-apple)" />
+  <g clip-path="url(#proj-card-clip)" opacity="0.22">
+          <path d="M 0 518 Q 225 482 486 512 T 900 500 L 900 552 L 0 552 Z" fill="#285835" />
+          <path d="M 0 536 Q 315 506 648 532 T 900 526 L 900 552 L 0 552 Z" fill="#1b3e24" />
+        </g>
+  <rect x="13" y="13" width="874" height="526" rx="13" fill="none" stroke="#5bc276" stroke-opacity="0.22" stroke-width="1" />
 
 
-  <text x="38" y="44" class="mono" font-size="12" font-weight="700" letter-spacing="1.8" fill="#5eead4">TOP ORCHARD PROJECTS</text>
+  <text x="38" y="44" class="mono" font-size="12" font-weight="700" letter-spacing="1.8" fill="#5bc276">TOP ORCHARD PROJECTS</text>
 
   <!-- Legend -->
   <g transform="translate(650, 27)">
-    <rect x="0" y="0" width="84" height="22" rx="11" fill="#092e30" stroke="#2dd4bf" stroke-width="1" />
-    <text x="42" y="14.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#5eead4">Owner</text>
+    <rect x="0" y="0" width="84" height="22" rx="11" fill="#14321d" stroke="#5bc276" stroke-width="1.1" />
+    <text x="42" y="14.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#8ae0a0">Owner</text>
 
-    <rect x="94" y="0" width="118" height="22" rx="11" fill="#3b1216" stroke="#ef4444" stroke-width="1" />
-    <text x="153" y="14.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#fda4af">Developer Repo</text>
+    <rect x="94" y="0" width="118" height="22" rx="11" fill="#3a1216" stroke="#bd2d37" stroke-width="1.1" />
+    <text x="153" y="14.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#f49da3">Developer Repo</text>
   </g>
 
   
               <g transform="translate(38, 78)">
-                <rect x="0" y="0" width="402" height="132" rx="12" fill="#071e22" fill-opacity="0.88" stroke="#3b4e54" stroke-width="1.2" />
-                <rect x="0" y="14" width="3.5" height="104" rx="1.75" fill="#ef4444" />
+                <rect x="0" y="0" width="402" height="132" rx="12" fill="#0f2014" fill-opacity="0.9" stroke="#5e2c31" stroke-width="1.2" />
+                <rect x="0" y="14" width="3.8" height="104" rx="1.9" fill="#bd2d37" />
 
-                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f0fdfa">Jomarnask/ClassroomReservation</text>
+                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f5faf2">Jomarnask/ClassroomReservation</text>
 
                 <g transform="translate(306, 14)">
-                  <rect x="0" y="0" width="82" height="22" rx="11" fill="#3b1216" stroke="#ef4444" stroke-width="1" />
-                  <text x="41" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#fda4af">Developer</text>
+                  <rect x="0" y="0" width="82" height="22" rx="11" fill="#3a1216" stroke="#bd2d37" stroke-width="1.1" />
+                  <text x="41" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#f49da3">Developer</text>
                 </g>
 
-                <text x="16" y="56" class="sans" font-size="12.2" fill="#9ac8c5">No repository description provided.</text>
+                <text x="16" y="56" class="sans" font-size="12.2" fill="#c4ddc8">No repository description provided.</text>
                 
 
-                <line x1="16" y1="92" x2="386" y2="92" stroke="#184b4f" stroke-opacity="0.7" stroke-width="1" />
+                <line x1="16" y1="92" x2="386" y2="92" stroke="#295234" stroke-opacity="0.7" stroke-width="1" />
 
                 <circle cx="22" cy="112" r="4.5" fill="#f1e05a" />
-                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f0fdfa">JavaScript</text>
+                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f5faf2">JavaScript</text>
 
-                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#fda4af">111 commits • 23 PRs • ★ 0</text>
+                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#f49da3">111 commits • 23 PRs • ★ 0</text>
               </g>
             
 
               <g transform="translate(460, 78)">
-                <rect x="0" y="0" width="402" height="132" rx="12" fill="#071e22" fill-opacity="0.88" stroke="#1d5b60" stroke-width="1.2" />
-                <rect x="0" y="14" width="3.5" height="104" rx="1.75" fill="#2dd4bf" />
+                <rect x="0" y="0" width="402" height="132" rx="12" fill="#0f2014" fill-opacity="0.9" stroke="#2d5c3a" stroke-width="1.2" />
+                <rect x="0" y="14" width="3.8" height="104" rx="1.9" fill="#5bc276" />
 
-                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f0fdfa">G3StudentManagementSystem</text>
+                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f5faf2">G3StudentManagementSystem</text>
 
                 <g transform="translate(324, 14)">
-                  <rect x="0" y="0" width="64" height="22" rx="11" fill="#092e30" stroke="#2dd4bf" stroke-width="1" />
-                  <text x="32" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#5eead4">Owner</text>
+                  <rect x="0" y="0" width="64" height="22" rx="11" fill="#14321d" stroke="#5bc276" stroke-width="1.1" />
+                  <text x="32" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#8ae0a0">Owner</text>
                 </g>
 
-                <text x="16" y="56" class="sans" font-size="12.2" fill="#9ac8c5">Project for our OOP course.</text>
+                <text x="16" y="56" class="sans" font-size="12.2" fill="#c4ddc8">Project for our OOP course.</text>
                 
 
-                <line x1="16" y1="92" x2="386" y2="92" stroke="#184b4f" stroke-opacity="0.7" stroke-width="1" />
+                <line x1="16" y1="92" x2="386" y2="92" stroke="#295234" stroke-opacity="0.7" stroke-width="1" />
 
                 <circle cx="22" cy="112" r="4.5" fill="#b07219" />
-                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f0fdfa">Java</text>
+                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f5faf2">Java</text>
 
-                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#5eead4">54 commits • 24 PRs • ★ 0</text>
+                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#5bc276">54 commits • 24 PRs • ★ 0</text>
               </g>
             
 
               <g transform="translate(38, 228)">
-                <rect x="0" y="0" width="402" height="132" rx="12" fill="#071e22" fill-opacity="0.88" stroke="#1d5b60" stroke-width="1.2" />
-                <rect x="0" y="14" width="3.5" height="104" rx="1.75" fill="#2dd4bf" />
+                <rect x="0" y="0" width="402" height="132" rx="12" fill="#0f2014" fill-opacity="0.9" stroke="#2d5c3a" stroke-width="1.2" />
+                <rect x="0" y="14" width="3.8" height="104" rx="1.9" fill="#5bc276" />
 
-                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f0fdfa">Payroll-Sedoro</text>
+                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f5faf2">Payroll-Sedoro</text>
 
                 <g transform="translate(324, 14)">
-                  <rect x="0" y="0" width="64" height="22" rx="11" fill="#092e30" stroke="#2dd4bf" stroke-width="1" />
-                  <text x="32" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#5eead4">Owner</text>
+                  <rect x="0" y="0" width="64" height="22" rx="11" fill="#14321d" stroke="#5bc276" stroke-width="1.1" />
+                  <text x="32" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#8ae0a0">Owner</text>
                 </g>
 
-                <text x="16" y="56" class="sans" font-size="12.2" fill="#9ac8c5">No repository description provided.</text>
+                <text x="16" y="56" class="sans" font-size="12.2" fill="#c4ddc8">No repository description provided.</text>
                 
 
-                <line x1="16" y1="92" x2="386" y2="92" stroke="#184b4f" stroke-opacity="0.7" stroke-width="1" />
+                <line x1="16" y1="92" x2="386" y2="92" stroke="#295234" stroke-opacity="0.7" stroke-width="1" />
 
                 <circle cx="22" cy="112" r="4.5" fill="#7355dd" />
-                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f0fdfa">C#</text>
+                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f5faf2">C#</text>
 
-                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#5eead4">25 commits • ★ 0</text>
+                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#5bc276">25 commits • ★ 0</text>
               </g>
             
 
               <g transform="translate(460, 228)">
-                <rect x="0" y="0" width="402" height="132" rx="12" fill="#071e22" fill-opacity="0.88" stroke="#3b4e54" stroke-width="1.2" />
-                <rect x="0" y="14" width="3.5" height="104" rx="1.75" fill="#ef4444" />
+                <rect x="0" y="0" width="402" height="132" rx="12" fill="#0f2014" fill-opacity="0.9" stroke="#5e2c31" stroke-width="1.2" />
+                <rect x="0" y="14" width="3.8" height="104" rx="1.9" fill="#bd2d37" />
 
-                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f0fdfa">jamesivan123154/EaterySaleSyst…</text>
+                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f5faf2">jamesivan123154/EaterySaleSyst…</text>
 
                 <g transform="translate(306, 14)">
-                  <rect x="0" y="0" width="82" height="22" rx="11" fill="#3b1216" stroke="#ef4444" stroke-width="1" />
-                  <text x="41" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#fda4af">Developer</text>
+                  <rect x="0" y="0" width="82" height="22" rx="11" fill="#3a1216" stroke="#bd2d37" stroke-width="1.1" />
+                  <text x="41" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#f49da3">Developer</text>
                 </g>
 
-                <text x="16" y="56" class="sans" font-size="12.2" fill="#9ac8c5">No repository description provided.</text>
+                <text x="16" y="56" class="sans" font-size="12.2" fill="#c4ddc8">No repository description provided.</text>
                 
 
-                <line x1="16" y1="92" x2="386" y2="92" stroke="#184b4f" stroke-opacity="0.7" stroke-width="1" />
+                <line x1="16" y1="92" x2="386" y2="92" stroke="#295234" stroke-opacity="0.7" stroke-width="1" />
 
                 <circle cx="22" cy="112" r="4.5" fill="#b07219" />
-                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f0fdfa">Java</text>
+                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f5faf2">Java</text>
 
-                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#fda4af">10 commits • 5 PRs • ★ 0</text>
+                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#f49da3">10 commits • 5 PRs • ★ 0</text>
               </g>
             
 
               <g transform="translate(38, 378)">
-                <rect x="0" y="0" width="402" height="132" rx="12" fill="#071e22" fill-opacity="0.88" stroke="#1d5b60" stroke-width="1.2" />
-                <rect x="0" y="14" width="3.5" height="104" rx="1.75" fill="#2dd4bf" />
+                <rect x="0" y="0" width="402" height="132" rx="12" fill="#0f2014" fill-opacity="0.9" stroke="#2d5c3a" stroke-width="1.2" />
+                <rect x="0" y="14" width="3.8" height="104" rx="1.9" fill="#5bc276" />
 
-                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f0fdfa">PayrollAPI</text>
+                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f5faf2">PayrollAPI</text>
 
                 <g transform="translate(324, 14)">
-                  <rect x="0" y="0" width="64" height="22" rx="11" fill="#092e30" stroke="#2dd4bf" stroke-width="1" />
-                  <text x="32" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#5eead4">Owner</text>
+                  <rect x="0" y="0" width="64" height="22" rx="11" fill="#14321d" stroke="#5bc276" stroke-width="1.1" />
+                  <text x="32" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#8ae0a0">Owner</text>
                 </g>
 
-                <text x="16" y="56" class="sans" font-size="12.2" fill="#9ac8c5">No repository description provided.</text>
+                <text x="16" y="56" class="sans" font-size="12.2" fill="#c4ddc8">No repository description provided.</text>
                 
 
-                <line x1="16" y1="92" x2="386" y2="92" stroke="#184b4f" stroke-opacity="0.7" stroke-width="1" />
+                <line x1="16" y1="92" x2="386" y2="92" stroke="#295234" stroke-opacity="0.7" stroke-width="1" />
 
                 <circle cx="22" cy="112" r="4.5" fill="#7355dd" />
-                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f0fdfa">C#</text>
+                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f5faf2">C#</text>
 
-                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#5eead4">1 commits • ★ 0</text>
+                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#5bc276">1 commits • ★ 0</text>
               </g>
             
 
               <g transform="translate(460, 378)">
-                <rect x="0" y="0" width="402" height="132" rx="12" fill="#071e22" fill-opacity="0.88" stroke="#1d5b60" stroke-width="1.2" />
-                <rect x="0" y="14" width="3.5" height="104" rx="1.75" fill="#2dd4bf" />
+                <rect x="0" y="0" width="402" height="132" rx="12" fill="#0f2014" fill-opacity="0.9" stroke="#2d5c3a" stroke-width="1.2" />
+                <rect x="0" y="14" width="3.8" height="104" rx="1.9" fill="#5bc276" />
 
-                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f0fdfa">drawing_canvas</text>
+                <text x="16" y="30" class="sans" font-size="14.5" font-weight="700" fill="#f5faf2">drawing_canvas</text>
 
                 <g transform="translate(324, 14)">
-                  <rect x="0" y="0" width="64" height="22" rx="11" fill="#092e30" stroke="#2dd4bf" stroke-width="1" />
-                  <text x="32" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#5eead4">Owner</text>
+                  <rect x="0" y="0" width="64" height="22" rx="11" fill="#14321d" stroke="#5bc276" stroke-width="1.1" />
+                  <text x="32" y="14.8" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#8ae0a0">Owner</text>
                 </g>
 
-                <text x="16" y="56" class="sans" font-size="12.2" fill="#9ac8c5">1st Semester Year 1 Final Project in COMPROG1</text>
+                <text x="16" y="56" class="sans" font-size="12.2" fill="#c4ddc8">1st Semester Year 1 Final Project in COMPROG1</text>
                 
 
-                <line x1="16" y1="92" x2="386" y2="92" stroke="#184b4f" stroke-opacity="0.7" stroke-width="1" />
+                <line x1="16" y1="92" x2="386" y2="92" stroke="#295234" stroke-opacity="0.7" stroke-width="1" />
 
                 <circle cx="22" cy="112" r="4.5" fill="#b07219" />
-                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f0fdfa">Java</text>
+                <text x="33" y="116" class="sans" font-size="12" font-weight="600" fill="#f5faf2">Java</text>
 
-                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#5eead4">1 commits • ★ 0</text>
+                <text x="386" y="116" text-anchor="end" class="mono" font-size="11.5" fill="#5bc276">1 commits • ★ 0</text>
               </g>
             
 
-  <text x="38" y="536" class="mono" font-size="10.5" fill="#589795">Includes owned repositories &amp; external projects contributed to as a developer</text>
+  <text x="38" y="536" class="mono" font-size="10.5" fill="#86ae8e">Includes owned repositories &amp; external projects contributed to as a developer</text>
 </svg>

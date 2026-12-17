@@ -1,37 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="218" viewBox="0 0 900 218" role="img" aria-label="Kirby Sedoro GitHub Profile Banner">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="222" viewBox="0 0 900 222" role="img" aria-label="Kirby Sedoro Apple Farm Profile Banner">
   
   <defs>
+    <clipPath id="hero-card-clip">
+      <rect x="2" y="2" width="896" height="218" rx="17" />
+    </clipPath>
     <linearGradient id="hero-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06181b" />
-      <stop offset="52%" stop-color="#0a292d" />
-      <stop offset="100%" stop-color="#0e373c" />
+      <stop offset="0%" stop-color="#0e1b12" />
+      <stop offset="52%" stop-color="#15291b" />
+      <stop offset="100%" stop-color="#1d3824" />
     </linearGradient>
-    <radialGradient id="hero-glow-tr" cx="85%" cy="18%" r="55%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#06181b" stop-opacity="0" />
+    <radialGradient id="hero-glow-sun" cx="84%" cy="22%" r="54%">
+      <stop offset="0%" stop-color="#5bc276" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0e1b12" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="hero-glow-bl" cx="15%" cy="88%" r="48%">
-      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#06181b" stop-opacity="0" />
+    <radialGradient id="hero-glow-apple" cx="14%" cy="88%" r="48%">
+      <stop offset="0%" stop-color="#bd2d37" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0e1b12" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="hero-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2b7e83" />
-      <stop offset="50%" stop-color="#194e53" />
-      <stop offset="100%" stop-color="#28767b" />
+      <stop offset="0%" stop-color="#5bc276" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#2e5e3a" />
+      <stop offset="100%" stop-color="#bd2d37" stop-opacity="0.72" />
     </linearGradient>
     
     <clipPath id="hero-avatar-clip">
-      <circle cx="104" cy="109" r="52" />
+      <circle cx="104" cy="111" r="52" />
     </clipPath>
     <linearGradient id="hero-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5eead4" />
-      <stop offset="65%" stop-color="#2dd4bf" />
-      <stop offset="100%" stop-color="#fb7185" />
+      <stop offset="0%" stop-color="#5bc276" />
+      <stop offset="55%" stop-color="#88d99c" />
+      <stop offset="100%" stop-color="#bd2d37" />
     </linearGradient>
     <linearGradient id="hero-apple-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ef4444" />
-      <stop offset="60%" stop-color="#f97316" />
-      <stop offset="100%" stop-color="#fbbf24" />
+      <stop offset="0%" stop-color="#bd2d37" />
+      <stop offset="65%" stop-color="#d9464f" />
+      <stop offset="100%" stop-color="#f2c14e" />
+    </linearGradient>
+    <radialGradient id="hero-farm-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2c14e" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#5bc276" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0e1b12" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hero-readability" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0e1b12" stop-opacity="0.86" />
+      <stop offset="68%" stop-color="#0e1b12" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#0e1b12" stop-opacity="0" />
     </linearGradient>
   
   </defs>
@@ -40,69 +53,191 @@
     .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; }
     
   </style>
-  <rect x="1" y="1" width="898" height="216" rx="18" fill="url(#hero-bg)" stroke="url(#hero-border)" stroke-width="1.5" />
-  <rect x="1" y="1" width="898" height="216" rx="18" fill="url(#hero-glow-tr)" />
-  <rect x="1" y="1" width="898" height="216" rx="18" fill="url(#hero-glow-bl)" />
-  <rect x="14" y="14" width="872" height="190" rx="13" fill="none" stroke="#1b595d" stroke-opacity="0.38" stroke-width="1" />
+  <rect x="1" y="1" width="898" height="220" rx="18" fill="url(#hero-bg)" stroke="url(#hero-border)" stroke-width="1.6" />
+  <rect x="1" y="1" width="898" height="220" rx="18" fill="url(#hero-glow-sun)" />
+  <rect x="1" y="1" width="898" height="220" rx="18" fill="url(#hero-glow-apple)" />
+  
+  <rect x="13" y="13" width="874" height="196" rx="13" fill="none" stroke="#5bc276" stroke-opacity="0.22" stroke-width="1" />
 
 
-  <!-- Subtle concentric radar rings on the right (matching reference aesthetic) -->
-  <g opacity="0.16" stroke="#4fd1c5" fill="none">
-    <circle cx="755" cy="110" r="46" stroke-width="1" />
-    <circle cx="755" cy="110" r="78" stroke-width="1" />
-    <circle cx="755" cy="110" r="110" stroke-width="0.9" stroke-dasharray="4 6" />
-  </g>
+  <!-- Apple Farm Scenery Backdrop -->
+  
+    <g clip-path="url(#hero-card-clip)">
+      <!-- Warm orchard dusk sky & harvest glow on the right -->
+      <circle cx="752" cy="74" r="72" fill="url(#hero-farm-sun)" />
+      <circle cx="752" cy="74" r="22" fill="#f7d57c" fill-opacity="0.22" />
 
-  <!-- Subtle top-arc flourish above username -->
-  <path d="M 188 46 Q 320 26 445 50" fill="none" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="1.2" />
+      <!-- Soft orchard clouds -->
+      <g fill="#5bc276" fill-opacity="0.09">
+        <ellipse cx="628" cy="52" rx="38" ry="10" />
+        <ellipse cx="652" cy="48" rx="24" ry="8" />
+        <ellipse cx="826" cy="44" rx="34" ry="9" />
+      </g>
+
+      <!-- Far rolling orchard hill -->
+      <path d="M 380 222 Q 545 112 718 134 T 920 118 L 920 222 Z" fill="#1b3e24" />
+      <path d="M 380 222 Q 545 112 718 134 T 920 118" fill="none" stroke="#5bc276" stroke-opacity="0.28" stroke-width="1.4" />
+
+      <!-- Rustic Red Apple Barn on the hill -->
+      <g transform="translate(658, 86)">
+        <!-- Silo beside barn -->
+        <rect x="64" y="8" width="20" height="44" rx="2" fill="#8b5a34" />
+        <path d="M 63 10 Q 74 -4 85 10 Z" fill="#a86f42" />
+        <line x1="64" y1="22" x2="84" y2="22" stroke="#5d381e" stroke-width="1" />
+        <line x1="64" y1="34" x2="84" y2="34" stroke="#5d381e" stroke-width="1" />
+        <!-- Barn body -->
+        <polygon points="6,24 34,4 62,24 62,54 6,54" fill="#bd2d37" />
+        <!-- Gambrel barn roof -->
+        <polyline points="1,26 16,11 34,2 52,11 67,26" fill="none" stroke="#f5faf2" stroke-opacity="0.88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <polygon points="4,25 17,12 34,4 51,12 64,25 60,27 34,8 8,27" fill="#7d1b22" />
+        <!-- Warm loft window -->
+        <rect x="29" y="15" width="10" height="9" rx="1.5" fill="#f2c14e" fill-opacity="0.88" stroke="#f5faf2" stroke-width="1" />
+        <!-- Classic white X barn doors -->
+        <rect x="21" y="31" width="26" height="23" fill="#9c222a" stroke="#f5faf2" stroke-opacity="0.85" stroke-width="1.4" />
+        <line x1="34" y1="31" x2="34" y2="54" stroke="#f5faf2" stroke-opacity="0.85" stroke-width="1.3" />
+        <line x1="21" y1="31" x2="34" y2="54" stroke="#f5faf2" stroke-opacity="0.65" stroke-width="1.1" />
+        <line x1="34" y1="31" x2="21" y2="54" stroke="#f5faf2" stroke-opacity="0.65" stroke-width="1.1" />
+        <line x1="34" y1="31" x2="47" y2="54" stroke="#f5faf2" stroke-opacity="0.65" stroke-width="1.1" />
+        <line x1="47" y1="31" x2="34" y2="54" stroke="#f5faf2" stroke-opacity="0.65" stroke-width="1.1" />
+      </g>
+
+      <!-- Mid-ground orchard pasture hill -->
+      <path d="M 310 222 Q 520 140 725 154 T 920 146 L 920 222 Z" fill="#234f2f" />
+      <path d="M 310 222 Q 520 140 725 154 T 920 146" fill="none" stroke="#5bc276" stroke-opacity="0.45" stroke-width="1.5" />
+
+      <!-- Orchard Apple Trees flanking the barn -->
+      
+    <g transform="translate(586, 134) scale(1.05)">
+      <rect x="-4" y="0" width="8" height="30" rx="2" fill="#7a4b2a" />
+      <path d="M -2 8 L -11 -2 M 2 10 L 11 0" stroke="#7a4b2a" stroke-width="3" stroke-linecap="round" />
+      <circle cx="-13" cy="-8" r="15" fill="#357d47" />
+      <circle cx="13" cy="-7" r="14" fill="#2e6e3e" />
+      <circle cx="0" cy="-18" r="18" fill="#5bc276" />
+      <circle cx="-4" cy="-21" r="11" fill="#74d18b" fill-opacity="0.35" />
+      <!-- Crisp orchard apples -->
+      <circle cx="-11" cy="-9" r="3.1" fill="#bd2d37" />
+      <circle cx="3" cy="-20" r="3.3" fill="#bd2d37" />
+      <circle cx="12" cy="-7" r="2.9" fill="#bd2d37" />
+      <circle cx="-2" cy="-6" r="2.8" fill="#e05b64" />
+    </g>
+  
+      
+    <g transform="translate(786, 128) scale(1.15)">
+      <rect x="-4" y="0" width="8" height="30" rx="2" fill="#7a4b2a" />
+      <path d="M -2 8 L -11 -2 M 2 10 L 11 0" stroke="#7a4b2a" stroke-width="3" stroke-linecap="round" />
+      <circle cx="-13" cy="-8" r="15" fill="#357d47" />
+      <circle cx="13" cy="-7" r="14" fill="#2e6e3e" />
+      <circle cx="0" cy="-18" r="18" fill="#5bc276" />
+      <circle cx="-4" cy="-21" r="11" fill="#74d18b" fill-opacity="0.35" />
+      <!-- Crisp orchard apples -->
+      <circle cx="-11" cy="-9" r="3.1" fill="#bd2d37" />
+      <circle cx="3" cy="-20" r="3.3" fill="#bd2d37" />
+      <circle cx="12" cy="-7" r="2.9" fill="#bd2d37" />
+      <circle cx="-2" cy="-6" r="2.8" fill="#e05b64" />
+    </g>
+  
+      
+    <g transform="translate(854, 138) scale(0.92)">
+      <rect x="-4" y="0" width="8" height="30" rx="2" fill="#7a4b2a" />
+      <path d="M -2 8 L -11 -2 M 2 10 L 11 0" stroke="#7a4b2a" stroke-width="3" stroke-linecap="round" />
+      <circle cx="-13" cy="-8" r="15" fill="#357d47" />
+      <circle cx="13" cy="-7" r="14" fill="#2e6e3e" />
+      <circle cx="0" cy="-18" r="18" fill="#5bc276" />
+      <circle cx="-4" cy="-21" r="11" fill="#74d18b" fill-opacity="0.35" />
+      <!-- Crisp orchard apples -->
+      <circle cx="-11" cy="-9" r="3.1" fill="#bd2d37" />
+      <circle cx="3" cy="-20" r="3.3" fill="#bd2d37" />
+      <circle cx="12" cy="-7" r="2.9" fill="#bd2d37" />
+      <circle cx="-2" cy="-6" r="2.8" fill="#e05b64" />
+    </g>
+  
+
+      <!-- Wooden pasture fence -->
+      <path d="M 510 173 Q 690 165 886 170" fill="none" stroke="#8b5a34" stroke-width="2.2" />
+      <path d="M 510 181 Q 690 173 886 178" fill="none" stroke="#6e4326" stroke-width="2" />
+      <rect x="512" y="166.0" width="4" height="22" rx="1" fill="#6e4326" />
+      <rect x="548" y="164.3" width="4" height="22" rx="1" fill="#6e4326" />
+      <rect x="584" y="162.9" width="4" height="22" rx="1" fill="#6e4326" />
+      <rect x="620" y="162.1" width="4" height="22" rx="1" fill="#6e4326" />
+      <rect x="656" y="162.1" width="4" height="22" rx="1" fill="#6e4326" />
+      <rect x="692" y="162.9" width="4" height="22" rx="1" fill="#6e4326" />
+      <rect x="728" y="164.3" width="4" height="22" rx="1" fill="#6e4326" />
+      <rect x="764" y="166.0" width="4" height="22" rx="1" fill="#6e4326" />
+      <rect x="800" y="167.8" width="4" height="22" rx="1" fill="#6e4326" />
+      <rect x="836" y="169.2" width="4" height="22" rx="1" fill="#6e4326" />
+      <rect x="872" y="169.9" width="4" height="22" rx="1" fill="#6e4326" />
+
+      <!-- Foreground lush green orchard slope -->
+      <path d="M 0 200 Q 250 176 535 196 T 900 188 L 900 222 L 0 222 Z" fill="#15311d" />
+      <path d="M 420 222 Q 660 180 900 198 L 900 222 Z" fill="#1d4428" />
+      <path d="M 420 222 Q 660 180 900 198" fill="none" stroke="#5bc276" stroke-opacity="0.55" stroke-width="1.4" />
+
+      <!-- Basket / apples resting in foreground grass -->
+      <g transform="translate(744, 196)">
+        <rect x="-11" y="2" width="22" height="12" rx="3" fill="#8b5a34" stroke="#5d381e" stroke-width="1" />
+        <line x1="-11" y1="8" x2="11" y2="8" stroke="#5d381e" stroke-width="1" />
+        <circle cx="-5" cy="1" r="3.8" fill="#bd2d37" />
+        <circle cx="1" cy="-1" r="4" fill="#e05b64" />
+        <circle cx="6" cy="1.5" r="3.6" fill="#bd2d37" />
+      </g>
+
+      <!-- Soft left-side readability gradient so text & avatar stay crisp -->
+      <rect x="0" y="0" width="600" height="222" fill="url(#hero-readability)" />
+    </g>
+  
+
+  <!-- Subtle leaf branch flourish above username -->
+  <path d="M 188 46 Q 315 28 430 48" fill="none" stroke="#5bc276" stroke-opacity="0.35" stroke-width="1.3" />
+  <path d="M 430 48 C 436 42 444 43 445 48 C 440 52 434 51 430 48 Z" fill="#5bc276" fill-opacity="0.65" />
 
   <!-- Avatar -->
-  <circle cx="104" cy="109" r="56" fill="none" stroke="url(#hero-ring-grad)" stroke-width="2.6" />
-  <circle cx="104" cy="109" r="61" fill="none" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="1" />
-  <image href="data:image/png;base64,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" x="52" y="57" width="104" height="104" clip-path="url(#hero-avatar-clip)" preserveAspectRatio="xMidYMid slice" />
+  <circle cx="104" cy="111" r="56" fill="none" stroke="url(#hero-ring-grad)" stroke-width="2.8" />
+  <circle cx="104" cy="111" r="61" fill="none" stroke="#5bc276" stroke-opacity="0.28" stroke-width="1" />
+  <image href="data:image/png;base64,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" x="52" y="59" width="104" height="104" clip-path="url(#hero-avatar-clip)" preserveAspectRatio="xMidYMid slice" />
 
   <!-- Identity & Tagline -->
-  <text x="186" y="54" class="mono" font-size="14" font-weight="600" letter-spacing="0.6" fill="#5eead4">@applesauce-00</text>
-  <text x="186" y="96" class="sans" font-size="37" font-weight="800" fill="#f0fdfa">Kirby Sedoro</text>
-  <text x="186" y="125" class="sans" font-size="16" font-weight="500" fill="#9ac8c5">Building with Java on GitHub.</text>
+  <text x="186" y="54" class="mono" font-size="14" font-weight="700" letter-spacing="0.6" fill="#5bc276">@applesauce-00</text>
+  <text x="186" y="96" class="sans" font-size="37" font-weight="800" fill="#f5faf2">Kirby Sedoro</text>
+  <text x="186" y="125" class="sans" font-size="16" font-weight="500" fill="#c4ddc8">Building with Java on GitHub.</text>
   
 
   <!-- Auto-ranked top language pills -->
   
-        <g transform="translate(186, 148)">
-          <rect x="0" y="0" width="123" height="30" rx="15" fill="#072226" fill-opacity="0.9" stroke="#246c71" stroke-width="1.2" />
+        <g transform="translate(186, 150)">
+          <rect x="0" y="0" width="123" height="30" rx="15" fill="#102316" fill-opacity="0.92" stroke="#5bc276" stroke-opacity="0.55" stroke-width="1.2" />
           <circle cx="16" cy="15" r="4.5" fill="#f1e05a" />
-          <text x="27" y="19.5" class="sans" font-size="12.5" font-weight="600" fill="#f0fdfa">JavaScript</text>
+          <text x="27" y="19.5" class="sans" font-size="12.5" font-weight="600" fill="#f5faf2">JavaScript</text>
         </g>
       
 
-        <g transform="translate(321, 148)">
-          <rect x="0" y="0" width="76" height="30" rx="15" fill="#072226" fill-opacity="0.9" stroke="#246c71" stroke-width="1.2" />
+        <g transform="translate(321, 150)">
+          <rect x="0" y="0" width="78" height="30" rx="15" fill="#102316" fill-opacity="0.92" stroke="#5bc276" stroke-opacity="0.55" stroke-width="1.2" />
           <circle cx="16" cy="15" r="4.5" fill="#4F5D95" />
-          <text x="27" y="19.5" class="sans" font-size="12.5" font-weight="600" fill="#f0fdfa">PHP</text>
+          <text x="27" y="19.5" class="sans" font-size="12.5" font-weight="600" fill="#f5faf2">PHP</text>
         </g>
       
 
-        <g transform="translate(409, 148)">
-          <rect x="0" y="0" width="76" height="30" rx="15" fill="#072226" fill-opacity="0.9" stroke="#246c71" stroke-width="1.2" />
+        <g transform="translate(411, 150)">
+          <rect x="0" y="0" width="78" height="30" rx="15" fill="#102316" fill-opacity="0.92" stroke="#5bc276" stroke-opacity="0.55" stroke-width="1.2" />
           <circle cx="16" cy="15" r="4.5" fill="#e34c26" />
-          <text x="27" y="19.5" class="sans" font-size="12.5" font-weight="600" fill="#f0fdfa">HTML</text>
+          <text x="27" y="19.5" class="sans" font-size="12.5" font-weight="600" fill="#f5faf2">HTML</text>
         </g>
       
 
-        <g transform="translate(497, 148)">
-          <rect x="0" y="0" width="76" height="30" rx="15" fill="#072226" fill-opacity="0.9" stroke="#246c71" stroke-width="1.2" />
+        <g transform="translate(501, 150)">
+          <rect x="0" y="0" width="78" height="30" rx="15" fill="#102316" fill-opacity="0.92" stroke="#5bc276" stroke-opacity="0.55" stroke-width="1.2" />
           <circle cx="16" cy="15" r="4.5" fill="#b07219" />
-          <text x="27" y="19.5" class="sans" font-size="12.5" font-weight="600" fill="#f0fdfa">Java</text>
+          <text x="27" y="19.5" class="sans" font-size="12.5" font-weight="600" fill="#f5faf2">Java</text>
         </g>
       
 
-  <!-- Top-right quick badge -->
-  <g transform="translate(718, 30)">
-    <rect x="0" y="0" width="150" height="28" rx="14" fill="#072226" stroke="#216468" stroke-width="1" />
-    <circle cx="15" cy="14" r="4" fill="#ef4444" />
-    <text x="26" y="18" class="mono" font-size="11" font-weight="600" fill="#5eead4">ORCHARD LIVE</text>
+  <!-- Top-right Apple Farm Live Badge -->
+  <g transform="translate(716, 26)">
+    <rect x="0" y="0" width="154" height="28" rx="14" fill="#102316" fill-opacity="0.9" stroke="#5bc276" stroke-opacity="0.6" stroke-width="1.1" />
+    <circle cx="16" cy="14" r="4.5" fill="#bd2d37" />
+    <path d="M 16 9 Q 19 6 22 8" stroke="#5bc276" stroke-width="1.5" stroke-linecap="round" fill="none" />
+    <text x="29" y="18" class="mono" font-size="11" font-weight="700" fill="#5bc276">APPLE FARM LIVE</text>
   </g>
 
-  <text x="872" y="196" text-anchor="end" class="mono" font-size="10.5" fill="#589795">applesauce-00 • auto-synced</text>
+  <text x="872" y="208" text-anchor="end" class="mono" font-size="10.5" fill="#c4ddc8" fill-opacity="0.78">applesauce-00 • auto-synced</text>
 </svg>
