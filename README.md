@@ -22,12 +22,14 @@
 </div>
 
 <details>
-<summary><strong>Quick repository links (4 featured)</strong></summary>
+<summary><strong>Quick repository links (6 featured)</strong></summary>
 
-- **[Jomarnask/ClassroomReservation](https://github.com/Jomarnask/ClassroomReservation)** `Developer` — Campus classroom scheduling, conflict detection, and reservation portal. *(Java • 68 commits)*
-- **[applesauce-00/JavaOrchardEngine](https://github.com/applesauce-00)** `Owner` — Object-oriented desktop reservation & inventory toolkit built with Java. *(Java • 74 commits)*
-- **[applesauce-00/CSharpTaskVault](https://github.com/applesauce-00)** `Owner` — .NET desktop & CLI productivity suite with SQLite persistence. *(C# • 51 commits)*
-- **[applesauce-00/WebPortfolioKit](https://github.com/applesauce-00)** `Owner` — Responsive static components and dark-mode UI templates. *(HTML • 34 commits)*
+- **[Jomarnask/ClassroomReservation](https://github.com/Jomarnask/ClassroomReservation)** `Developer` — Repository *(JavaScript • 111 commits)*
+- **[applesauce-00/G3StudentManagementSystem](https://github.com/applesauce-00/G3StudentManagementSystem)** `Owner` — Project for our OOP course. *(Java • 54 commits)*
+- **[applesauce-00/Payroll-Sedoro](https://github.com/applesauce-00/Payroll-Sedoro)** `Owner` — Repository *(C# • 25 commits)*
+- **[jamesivan123154/EaterySaleSystem](https://github.com/jamesivan123154/EaterySaleSystem)** `Developer` — Repository *(Java • 10 commits)*
+- **[applesauce-00/PayrollAPI](https://github.com/applesauce-00/PayrollAPI)** `Owner` — Repository *(C# • 1 commits)*
+- **[applesauce-00/drawing_canvas](https://github.com/applesauce-00/drawing_canvas)** `Owner` — 1st Semester Year 1 Final Project in COMPROG1 *(Java • 1 commits)*
 
 </details>
 
@@ -40,5 +42,5 @@
 ---
 
 <p align="center">
-  <a href="https://github.com/applesauce-00">GitHub</a> • <sub>Auto-updated every 6 hours via GitHub Actions • Last synced: 2026-12-17 12:00 UTC</sub>
+  <a href="https://github.com/applesauce-00">GitHub</a> • <sub>Auto-updated every 6 hours via GitHub Actions • Last synced: 2026-12-17 12:22 UTC</sub>
 </p>
