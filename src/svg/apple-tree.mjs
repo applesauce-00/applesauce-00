@@ -3,7 +3,7 @@
  * Primary orchard green: #5bc276 | Primary apple red: #bd2d37
  */
 
-import { THEME, esc, formatUtcTimestamp, renderCardShell } from './theme.mjs';
+import { THEME, esc, formatUtcTimestamp, renderCardShell, renderAppleDefs, renderPlumpApple } from './theme.mjs';
 
 function computeCanopyBuckets(weeklyTotals = []) {
   const buckets = [];
@@ -121,17 +121,14 @@ function renderIsometricFarmPlot(cx, cy, weeklyTotals) {
 }
 
 function renderApple(x, y, { isGold = false, radius = 8.5, delay = 0 } = {}) {
-  const grad = isGold ? 'url(#tree-apple-gold)' : 'url(#tree-apple-red)';
-  const glow = isGold ? THEME.gold : THEME.red;
-  return `
-    <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
-      <circle cx="0" cy="1" r="${(radius * 1.6).toFixed(1)}" fill="${glow}" fill-opacity="0.24" class="apple-pulse" style="animation-delay:${delay}s" />
-      <path d="M 0 ${(-radius + 1).toFixed(1)} Q 2 ${(-radius - 5).toFixed(1)} 5 ${(-radius - 4).toFixed(1)}" stroke="${THEME.woodLight}" stroke-width="1.5" stroke-linecap="round" fill="none" />
-      <path d="M 1 ${(-radius - 2).toFixed(1)} C 5 ${(-radius - 6).toFixed(1)} 9 ${(-radius - 4).toFixed(1)} 7 ${(-radius).toFixed(1)} C 4 ${(-radius + 1).toFixed(1)} 2 ${(-radius).toFixed(1)} 1 ${(-radius - 2).toFixed(1)} Z" fill="${THEME.green}" />
-      <circle cx="0" cy="0" r="${radius.toFixed(1)}" fill="${grad}" />
-      <ellipse cx="${(-radius * 0.32).toFixed(1)}" cy="${(-radius * 0.34).toFixed(1)}" rx="${(radius * 0.28).toFixed(1)}" ry="${(radius * 0.18).toFixed(1)}" fill="#ffffff" fill-opacity="0.44" transform="rotate(-28)" />
-    </g>
-  `;
+  return renderPlumpApple({
+    x,
+    y,
+    scale: radius / 9.2,
+    idPrefix: 'tree',
+    isGold,
+    pulseDelay: delay,
+  });
 }
 
 function getOrchardStage(totalContributions) {
@@ -284,16 +281,7 @@ export function renderAppleTreeSvg(stats) {
       <stop offset="60%" stop-color="#2a6b3b" />
       <stop offset="100%" stop-color="#13331b" />
     </radialGradient>
-    <radialGradient id="tree-apple-red" cx="32%" cy="28%" r="70%">
-      <stop offset="0%" stop-color="#eb737c" />
-      <stop offset="32%" stop-color="${THEME.red}" />
-      <stop offset="100%" stop-color="#6e141a" />
-    </radialGradient>
-    <radialGradient id="tree-apple-gold" cx="32%" cy="28%" r="70%">
-      <stop offset="0%" stop-color="#fef08a" />
-      <stop offset="35%" stop-color="${THEME.gold}" />
-      <stop offset="100%" stop-color="#a86d10" />
-    </radialGradient>
+    ${renderAppleDefs('tree')}
   `;
 
   const extraStyles = `

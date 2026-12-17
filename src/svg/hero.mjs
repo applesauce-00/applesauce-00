@@ -2,7 +2,7 @@
  * Hero Banner SVG generator with scenic Apple Farm background (barn, orchard trees, fence, rolling hills).
  */
 
-import { THEME, esc, truncate, renderCardShell } from './theme.mjs';
+import { THEME, esc, truncate, renderCardShell, renderAppleDefs, renderPlumpApple } from './theme.mjs';
 
 function renderFallbackAppleAvatar(cx, cy) {
   return `
@@ -32,11 +32,11 @@ function renderMiniFarmTree(x, y, scale = 1) {
       <circle cx="13" cy="-7" r="14" fill="#2e6e3e" />
       <circle cx="0" cy="-18" r="18" fill="${THEME.green}" />
       <circle cx="-4" cy="-21" r="11" fill="#74d18b" fill-opacity="0.35" />
-      <!-- Crisp orchard apples -->
-      <circle cx="-11" cy="-9" r="3.1" fill="${THEME.red}" />
-      <circle cx="3" cy="-20" r="3.3" fill="${THEME.red}" />
-      <circle cx="12" cy="-7" r="2.9" fill="${THEME.red}" />
-      <circle cx="-2" cy="-6" r="2.8" fill="${THEME.redLight}" />
+      <!-- Plump orchard apples -->
+      ${renderPlumpApple({ x: -11, y: -9, scale: 0.34, idPrefix: 'hero' })}
+      ${renderPlumpApple({ x: 3, y: -20, scale: 0.36, idPrefix: 'hero' })}
+      ${renderPlumpApple({ x: 12, y: -7, scale: 0.32, idPrefix: 'hero' })}
+      ${renderPlumpApple({ x: -2, y: -6, scale: 0.31, idPrefix: 'hero' })}
     </g>
   `;
 }
@@ -113,9 +113,9 @@ function renderAppleFarmBackdrop(width, height) {
       <g transform="translate(744, ${height - 26})">
         <rect x="-11" y="2" width="22" height="12" rx="3" fill="#8b5a34" stroke="#5d381e" stroke-width="1" />
         <line x1="-11" y1="8" x2="11" y2="8" stroke="#5d381e" stroke-width="1" />
-        <circle cx="-5" cy="1" r="3.8" fill="${THEME.red}" />
-        <circle cx="1" cy="-1" r="4" fill="${THEME.redLight}" />
-        <circle cx="6" cy="1.5" r="3.6" fill="${THEME.red}" />
+        ${renderPlumpApple({ x: -5, y: 1, scale: 0.38, idPrefix: 'hero' })}
+        ${renderPlumpApple({ x: 1, y: -1, scale: 0.4, idPrefix: 'hero' })}
+        ${renderPlumpApple({ x: 6, y: 1.5, scale: 0.36, idPrefix: 'hero' })}
       </g>
 
       <!-- Soft left-side readability gradient so text & avatar stay crisp -->
@@ -176,6 +176,7 @@ export function renderHeroSvg(stats, config) {
       <stop offset="65%" stop-color="#d9464f" />
       <stop offset="100%" stop-color="${THEME.gold}" />
     </linearGradient>
+    ${renderAppleDefs('hero')}
     <radialGradient id="hero-farm-sun" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="${THEME.gold}" stop-opacity="0.34" />
       <stop offset="55%" stop-color="${THEME.green}" stop-opacity="0.14" />
@@ -224,9 +225,8 @@ export function renderHeroSvg(stats, config) {
   <!-- Top-right Apple Farm Badge -->
   <g transform="translate(748, 26)">
     <rect x="0" y="0" width="122" height="28" rx="14" fill="#102316" fill-opacity="0.9" stroke="${THEME.green}" stroke-opacity="0.6" stroke-width="1.1" />
-    <circle cx="17" cy="14" r="4.5" fill="${THEME.red}" />
-    <path d="M 17 9 Q 20 6 23 8" stroke="${THEME.green}" stroke-width="1.5" stroke-linecap="round" fill="none" />
-    <text x="31" y="18" class="mono" font-size="11" font-weight="700" fill="${THEME.green}">APPLE FARM</text>
+    ${renderPlumpApple({ x: 17, y: 15.5, scale: 0.56, idPrefix: 'hero' })}
+    <text x="32" y="18" class="mono" font-size="11" font-weight="700" fill="${THEME.green}">APPLE FARM</text>
   </g>
 
   <text x="${width - 28}" y="${height - 14}" text-anchor="end" class="mono" font-size="10.5" fill="${THEME.textSecondary}" fill-opacity="0.78">applesauce-00 • auto-synced</text>

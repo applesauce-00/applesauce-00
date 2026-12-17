@@ -3,7 +3,7 @@
  * Styled with chunky uppercase Rowdies Bold typography on a warm dark-wood & green farm plaque.
  */
 
-import { THEME, esc, renderFontFaces } from './theme.mjs';
+import { THEME, esc, renderFontFaces, renderAppleDefs, renderPlumpApple } from './theme.mjs';
 
 export function renderSectionSignSvg({ id, title }) {
   const width = 900;
@@ -18,11 +18,7 @@ export function renderSectionSignSvg({ id, title }) {
       <stop offset="48%" stop-color="#51311c" />
       <stop offset="100%" stop-color="#2e1b0f" />
     </linearGradient>
-    <radialGradient id="${safeId}-apple" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#e86f78" />
-      <stop offset="35%" stop-color="${THEME.red}" />
-      <stop offset="100%" stop-color="#7a1820" />
-    </radialGradient>
+    ${renderAppleDefs(safeId)}
     <clipPath id="${safeId}-clip">
       <rect x="2" y="6" width="${width - 4}" height="54" rx="13" />
     </clipPath>
@@ -57,13 +53,8 @@ export function renderSectionSignSvg({ id, title }) {
   <circle cx="${width - 18}" cy="20" r="2.3" fill="${THEME.gold}" fill-opacity="0.82" />
   <circle cx="${width - 18}" cy="46" r="2.3" fill="${THEME.gold}" fill-opacity="0.82" />
 
-  <!-- Left Apple & Leaf Orchard Crest -->
-  <g transform="translate(46, 34)">
-    <path d="M 0 -10 Q 2 -16 5 -15" stroke="#a66b3f" stroke-width="2" stroke-linecap="round" fill="none" />
-    <path d="M 1 -12 C 6 -17 12 -15 10 -10 C 6 -9 3 -10 1 -12 Z" fill="${THEME.green}" />
-    <circle cx="0" cy="0" r="10.5" fill="url(#${safeId}-apple)" />
-    <ellipse cx="-3.5" cy="-3.5" rx="3" ry="1.8" fill="#ffffff" fill-opacity="0.42" transform="rotate(-28)" />
-  </g>
+  <!-- Left Plump Apple & Leaf Orchard Crest -->
+  ${renderPlumpApple({ x: 46, y: 36, scale: 1.05, idPrefix: safeId })}
 
   <!-- Carved shadow + Chunky Uppercase Rowdies Bold Title -->
   <text x="72" y="42.5" class="sign-title" font-size="22.5" fill="#1e1008" fill-opacity="0.72">${esc(upperTitle)}</text>

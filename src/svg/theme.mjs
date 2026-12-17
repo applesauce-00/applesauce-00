@@ -84,6 +84,49 @@ export function renderFontFaces({ includeDisplay = true, includeBody = true } = 
   return rules.join('\n');
 }
 
+export const APPLE_BODY_PATH =
+  'M 0 -6.2 C -3.2 -9.2 -9.8 -8.2 -10.2 -0.8 C -10.6 5.8 -6.2 10.2 -2.2 9.6 C -0.8 9.4 -0.4 8.7 0 8.7 C 0.4 8.7 0.8 9.4 2.2 9.6 C 6.2 10.2 10.6 5.8 10.2 -0.8 C 9.8 -8.2 3.2 -9.2 0 -6.2 Z';
+
+export const APPLE_LEAF_PATH =
+  'M 0.2 -6.2 C 0.2 -11.4 -3.2 -13.6 -8.4 -13.0 C -8.0 -8.4 -4.4 -6.0 0.2 -6.2 Z';
+
+export function renderAppleDefs(idPrefix) {
+  return `
+    <radialGradient id="${idPrefix}-apple-red" cx="65%" cy="36%" r="68%">
+      <stop offset="0%" stop-color="#ff6b72" />
+      <stop offset="46%" stop-color="${THEME.red}" />
+      <stop offset="86%" stop-color="#a82042" />
+      <stop offset="100%" stop-color="#7c1630" />
+    </radialGradient>
+    <radialGradient id="${idPrefix}-apple-gold" cx="65%" cy="36%" r="68%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="48%" stop-color="${THEME.gold}" />
+      <stop offset="100%" stop-color="#ad6b12" />
+    </radialGradient>
+    <linearGradient id="${idPrefix}-apple-leaf" x1="15%" y1="15%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#a8e84c" />
+      <stop offset="55%" stop-color="${THEME.green}" />
+      <stop offset="100%" stop-color="#358f4d" />
+    </linearGradient>
+  `;
+}
+
+export function renderPlumpApple({ x, y, scale = 1, idPrefix, isGold = false, pulseDelay = null }) {
+  const fill = isGold ? `url(#${idPrefix}-apple-gold)` : `url(#${idPrefix}-apple-red)`;
+  const glow = isGold ? THEME.gold : THEME.red;
+  const pulse =
+    pulseDelay !== null
+      ? `<circle cx="0" cy="1" r="14.5" fill="${glow}" fill-opacity="0.22" class="apple-pulse" style="animation-delay:${pulseDelay}s" />`
+      : '';
+  return `
+    <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale.toFixed(3)})">
+      ${pulse}
+      <path d="${APPLE_LEAF_PATH}" fill="url(#${idPrefix}-apple-leaf)" />
+      <path d="${APPLE_BODY_PATH}" fill="${fill}" />
+    </g>
+  `;
+}
+
 export function esc(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
