@@ -5,11 +5,24 @@
       <stop offset="48%" stop-color="#51311c" />
       <stop offset="100%" stop-color="#2e1b0f" />
     </linearGradient>
-    <radialGradient id="sign-projects-apple" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#e86f78" />
-      <stop offset="35%" stop-color="#bd2d37" />
-      <stop offset="100%" stop-color="#7a1820" />
+    
+    <radialGradient id="sign-projects-apple-red" cx="65%" cy="36%" r="68%">
+      <stop offset="0%" stop-color="#ff6b72" />
+      <stop offset="46%" stop-color="#bd2d37" />
+      <stop offset="86%" stop-color="#a82042" />
+      <stop offset="100%" stop-color="#7c1630" />
     </radialGradient>
+    <radialGradient id="sign-projects-apple-gold" cx="65%" cy="36%" r="68%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="48%" stop-color="#f2c14e" />
+      <stop offset="100%" stop-color="#ad6b12" />
+    </radialGradient>
+    <linearGradient id="sign-projects-apple-leaf" x1="15%" y1="15%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#a8e84c" />
+      <stop offset="55%" stop-color="#5bc276" />
+      <stop offset="100%" stop-color="#358f4d" />
+    </linearGradient>
+  
     <clipPath id="sign-projects-clip">
       <rect x="2" y="6" width="896" height="54" rx="13" />
     </clipPath>
@@ -50,13 +63,14 @@
   <circle cx="882" cy="20" r="2.3" fill="#f2c14e" fill-opacity="0.82" />
   <circle cx="882" cy="46" r="2.3" fill="#f2c14e" fill-opacity="0.82" />
 
-  <!-- Left Apple & Leaf Orchard Crest -->
-  <g transform="translate(46, 34)">
-    <path d="M 0 -10 Q 2 -16 5 -15" stroke="#a66b3f" stroke-width="2" stroke-linecap="round" fill="none" />
-    <path d="M 1 -12 C 6 -17 12 -15 10 -10 C 6 -9 3 -10 1 -12 Z" fill="#5bc276" />
-    <circle cx="0" cy="0" r="10.5" fill="url(#sign-projects-apple)" />
-    <ellipse cx="-3.5" cy="-3.5" rx="3" ry="1.8" fill="#ffffff" fill-opacity="0.42" transform="rotate(-28)" />
-  </g>
+  <!-- Left Plump Apple & Leaf Orchard Crest -->
+  
+    <g transform="translate(46.0, 36.0) scale(1.050)">
+      
+      <path d="M 0.2 -6.2 C 0.2 -11.4 -3.2 -13.6 -8.4 -13.0 C -8.0 -8.4 -4.4 -6.0 0.2 -6.2 Z" fill="url(#sign-projects-apple-leaf)" />
+      <path d="M 0 -6.2 C -3.2 -9.2 -9.8 -8.2 -10.2 -0.8 C -10.6 5.8 -6.2 10.2 -2.2 9.6 C -0.8 9.4 -0.4 8.7 0 8.7 C 0.4 8.7 0.8 9.4 2.2 9.6 C 6.2 10.2 10.6 5.8 10.2 -0.8 C 9.8 -8.2 3.2 -9.2 0 -6.2 Z" fill="url(#sign-projects-apple-red)" />
+    </g>
+  
 
   <!-- Carved shadow + Chunky Uppercase Rowdies Bold Title -->
   <text x="72" y="42.5" class="sign-title" font-size="22.5" fill="#1e1008" fill-opacity="0.72">TOP PROJECTS &amp; DEVELOPER CONTRIBUTIONS</text>
