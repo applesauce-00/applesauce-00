@@ -131,14 +131,15 @@ export function renderHeroSvg(stats, config) {
   const avatarCx = 103;
   const avatarCy = Math.round(height / 2);
 
-  // Larger (~25% scaled up) segmental arched farmhouse window shape
+  // Larger (~25% scaled up) segmental arched farmhouse window shape with 6px dark-wood frame
   const archLeft = avatarCx - 67;
   const archRight = avatarCx + 67;
   const archBottom = avatarCy + 72;
   const archShoulderY = avatarCy - 45;
   const archControlY = avatarCy - 90;
   const archPath = `M ${archLeft} ${archShoulderY} Q ${avatarCx} ${archControlY} ${archRight} ${archShoulderY} L ${archRight} ${archBottom} L ${archLeft} ${archBottom} Z`;
-  const innerArchPath = `M ${archLeft + 3.5} ${archShoulderY + 2.5} Q ${avatarCx} ${archControlY + 4.5} ${archRight - 3.5} ${archShoulderY + 2.5} L ${archRight - 3.5} ${archBottom - 3.5} L ${archLeft + 3.5} ${archBottom - 3.5} Z`;
+  const inset = 6;
+  const innerArchPath = `M ${archLeft + inset} ${archShoulderY + 4} Q ${avatarCx} ${archControlY + 9} ${archRight - inset} ${archShoulderY + 4} L ${archRight - inset} ${archBottom - inset} L ${archLeft + inset} ${archBottom - inset} Z`;
 
   const heroLangs = (stats.languages || []).slice(0, config.maxHeroLanguages || 4);
   const pillY = hasBio ? 174 : 154;
@@ -162,8 +163,14 @@ export function renderHeroSvg(stats, config) {
 
   const extraDefs = `
     <clipPath id="hero-avatar-clip">
-      <path d="${archPath}" />
+      <path d="${innerArchPath}" />
     </clipPath>
+    <pattern id="hero-wood-frame" width="14" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="28" fill="#261505" />
+      <path d="M 3 0 Q 5 14 2 28" fill="none" stroke="#331d09" stroke-width="1.3" />
+      <path d="M 9 0 Q 7 14 10 28" fill="none" stroke="#331d09" stroke-width="1.1" />
+      <path d="M 13 0 Q 12 14 14 28" fill="none" stroke="#331d09" stroke-width="0.9" />
+    </pattern>
     <linearGradient id="hero-apple-grad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="${THEME.red}" />
       <stop offset="65%" stop-color="#d9464f" />
@@ -195,11 +202,11 @@ export function renderHeroSvg(stats, config) {
   <path d="M 202 48 Q 328 30 444 50" fill="none" stroke="${THEME.green}" stroke-opacity="0.35" stroke-width="1.3" />
   <path d="M 444 50 C 450 44 458 45 459 50 C 454 54 448 53 444 50 Z" fill="${THEME.green}" fill-opacity="0.65" />
 
-  <!-- Larger Arched Farmhouse Window Avatar Frame in solid warm wood brown -->
-  <path d="${archPath}" fill="#141e17" />
+  <!-- Larger Arched Farmhouse Window Avatar Frame in dark wood (#261505 with #331d09 grain) -->
+  <path d="${archPath}" fill="url(#hero-wood-frame)" stroke="#331d09" stroke-width="1.2" stroke-linejoin="round" />
+  <path d="${innerArchPath}" fill="#141e17" />
   ${avatarMarkup}
-  <path d="${innerArchPath}" fill="none" stroke="#b87e50" stroke-opacity="0.52" stroke-width="1.3" />
-  <path d="${archPath}" fill="none" stroke="#8b5a34" stroke-width="5.2" stroke-linejoin="round" />
+  <path d="${innerArchPath}" fill="none" stroke="#331d09" stroke-width="1" stroke-linejoin="round" />
 
   <!-- Identity & Tagline -->
   <text x="200" y="56" class="sans" font-size="14.5" font-weight="700" letter-spacing="0.4" fill="${THEME.green}">@${esc(stats.profile.username)}</text>

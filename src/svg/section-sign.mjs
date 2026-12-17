@@ -18,11 +18,6 @@ export function renderSectionSignSvg({ id, title }) {
       <stop offset="48%" stop-color="#51311c" />
       <stop offset="100%" stop-color="#2e1b0f" />
     </linearGradient>
-    <linearGradient id="${safeId}-trim" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="${THEME.green}" />
-      <stop offset="50%" stop-color="${THEME.gold}" />
-      <stop offset="100%" stop-color="${THEME.red}" />
-    </linearGradient>
     <radialGradient id="${safeId}-apple" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#e86f78" />
       <stop offset="35%" stop-color="${THEME.red}" />
@@ -42,7 +37,7 @@ export function renderSectionSignSvg({ id, title }) {
   <rect x="${width - 64}" y="54" width="12" height="10" rx="2" fill="#2c190d" />
 
   <!-- Main Wooden Farm Plaque -->
-  <rect x="2" y="6" width="${width - 4}" height="54" rx="13" fill="url(#${safeId}-wood)" stroke="url(#${safeId}-trim)" stroke-width="1.6" />
+  <rect x="2" y="6" width="${width - 4}" height="54" rx="13" fill="url(#${safeId}-wood)" stroke="${THEME.cardBorder}" stroke-width="2" />
 
   <!-- Subtle wood-grain planks & green orchard moss tint -->
   <g clip-path="url(#${safeId}-clip)">

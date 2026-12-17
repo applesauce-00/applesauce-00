@@ -31,7 +31,7 @@ export const THEME = {
   bgEnd: '#1d3824',
   panelBg: '#102115',
   panelBorder: '#2f5d3b',
-  cardBorder: '#438555',
+  cardBorder: '#630b11',
   textPrimary: '#f5faf2',
   textSecondary: '#c4ddc8',
   textMuted: '#86ae8e',
@@ -132,11 +132,6 @@ export function renderCardShell({ idPrefix, width, height, extraDefs = '', extra
       <stop offset="0%" stop-color="${THEME.red}" stop-opacity="0.14" />
       <stop offset="100%" stop-color="${THEME.bgStart}" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="${idPrefix}-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${THEME.green}" stop-opacity="0.92" />
-      <stop offset="50%" stop-color="${THEME.gold}" stop-opacity="0.88" />
-      <stop offset="100%" stop-color="${THEME.red}" stop-opacity="0.9" />
-    </linearGradient>
     ${extraDefs}
   </defs>
   <style>
@@ -146,7 +141,7 @@ export function renderCardShell({ idPrefix, width, height, extraDefs = '', extra
     .mono { font-family: ${THEME.fontSans}; }
     ${extraStyles}
   </style>
-  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-bg)" stroke="url(#${idPrefix}-border)" stroke-width="1.6" />
+  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-bg)" stroke="${THEME.cardBorder}" stroke-width="2" />
   <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-glow-sun)" />
   <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="url(#${idPrefix}-glow-apple)" />
   ${
