@@ -152,7 +152,11 @@ test('SVG renderers generate valid XML-safe cards with no NaN or undefined value
   }
 
   assert.ok(svgs[0].includes('Kirby Sedoro'));
+  assert.ok(svgs[0].includes('APPLE FARM'));
+  assert.equal(svgs[0].includes('APPLE FARM LIVE'), false);
+  assert.ok(svgs[0].includes('One commit a day keeps the bugs away.'));
   assert.ok(svgs[1].includes('ORCHARD CONTRIBUTIONS'));
+  assert.ok(svgs[1].includes('BOUNTIFUL HARVEST'));
   assert.ok(svgs[2].includes('#1'));
   assert.ok(svgs[3].includes('Jomarnask/ClassroomReservation'));
   assert.ok(svgs[4].includes('CONTRIBUTION STATS'));

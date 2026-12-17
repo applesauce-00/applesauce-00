@@ -209,12 +209,12 @@ export function renderHeroSvg(stats, config) {
   <!-- Auto-ranked top language pills -->
   ${pillsMarkup}
 
-  <!-- Top-right Apple Farm Live Badge -->
-  <g transform="translate(716, 26)">
-    <rect x="0" y="0" width="154" height="28" rx="14" fill="#102316" fill-opacity="0.9" stroke="${THEME.green}" stroke-opacity="0.6" stroke-width="1.1" />
-    <circle cx="16" cy="14" r="4.5" fill="${THEME.red}" />
-    <path d="M 16 9 Q 19 6 22 8" stroke="${THEME.green}" stroke-width="1.5" stroke-linecap="round" fill="none" />
-    <text x="29" y="18" class="mono" font-size="11" font-weight="700" fill="${THEME.green}">APPLE FARM LIVE</text>
+  <!-- Top-right Apple Farm Badge -->
+  <g transform="translate(748, 26)">
+    <rect x="0" y="0" width="122" height="28" rx="14" fill="#102316" fill-opacity="0.9" stroke="${THEME.green}" stroke-opacity="0.6" stroke-width="1.1" />
+    <circle cx="17" cy="14" r="4.5" fill="${THEME.red}" />
+    <path d="M 17 9 Q 20 6 23 8" stroke="${THEME.green}" stroke-width="1.5" stroke-linecap="round" fill="none" />
+    <text x="31" y="18" class="mono" font-size="11" font-weight="700" fill="${THEME.green}">APPLE FARM</text>
   </g>
 
   <text x="${width - 28}" y="${height - 14}" text-anchor="end" class="mono" font-size="10.5" fill="${THEME.textSecondary}" fill-opacity="0.78">applesauce-00 • auto-synced</text>

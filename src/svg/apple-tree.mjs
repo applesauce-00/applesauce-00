@@ -134,11 +134,41 @@ function renderApple(x, y, { isGold = false, radius = 8.5, delay = 0 } = {}) {
   `;
 }
 
+function getOrchardStage(totalContributions) {
+  if (totalContributions >= 600) {
+    return { label: 'GOLDEN ORCHARD', crates: 4, accent: THEME.gold };
+  }
+  if (totalContributions >= 300) {
+    return { label: 'BOUNTIFUL HARVEST', crates: 3, accent: THEME.gold };
+  }
+  if (totalContributions >= 150) {
+    return { label: 'THRIVING ORCHARD', crates: 2, accent: THEME.green };
+  }
+  if (totalContributions >= 50) {
+    return { label: 'YOUNG APPLE TREE', crates: 1, accent: THEME.green };
+  }
+  return { label: 'SPROUTING SAPLING', crates: 0, accent: THEME.textSecondary };
+}
+
+function renderHarvestCrate(x, y, idx) {
+  const goldCenter = idx % 2 === 0;
+  return `
+    <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+      <rect x="-14" y="2" width="28" height="15" rx="2.5" fill="${THEME.wood}" stroke="${THEME.woodDark}" stroke-width="1" />
+      <line x1="-14" y1="9" x2="14" y2="9" stroke="${THEME.woodDark}" stroke-width="1.2" />
+      ${renderApple(-6, 1, { isGold: false, radius: 5.0, delay: ((idx * 0.4) % 2).toFixed(2) })}
+      ${renderApple(1, -1.5, { isGold: goldCenter, radius: 5.4, delay: (((idx + 1) * 0.5) % 2).toFixed(2) })}
+      ${renderApple(8, 1.5, { isGold: false, radius: 4.8, delay: (((idx + 2) * 0.35) % 2).toFixed(2) })}
+    </g>
+  `;
+}
+
 export function renderAppleTreeSvg(stats) {
   const width = 900;
   const height = 430;
   const { totals, calendar, profile } = stats;
   const buckets = computeCanopyBuckets(calendar.weeklyTotals);
+  const stage = getOrchardStage(totals.totalContributions || 0);
 
   const treeCx = 605;
   const baseCy = 320;
@@ -217,17 +247,21 @@ export function renderAppleTreeSvg(stats) {
     })
     .join('\n');
 
-  // Wooden harvest crate + fallen apples resting on the farm grass
-  const harvestCrate = `
-    <g transform="translate(${treeCx + 56}, ${baseCy + 6})">
-      <rect x="-14" y="2" width="28" height="15" rx="2.5" fill="${THEME.wood}" stroke="${THEME.woodDark}" stroke-width="1" />
-      <line x1="-14" y1="9" x2="14" y2="9" stroke="${THEME.woodDark}" stroke-width="1.2" />
-      ${renderApple(-6, 1, { isGold: false, radius: 5.2, delay: 0.9 })}
-      ${renderApple(2, -1, { isGold: true, radius: 5.5, delay: 1.3 })}
-      ${renderApple(8, 2, { isGold: false, radius: 5.0, delay: 0.3 })}
-    </g>
-  `;
-  const fallenApple = renderApple(treeCx - 66, baseCy + 14, { isGold: false, radius: 6.8, delay: 0.4 });
+  // Dynamic wooden harvest crates on the farm pasture scaling with yearly total
+  const crateSlots = [
+    { x: treeCx + 56, y: baseCy + 8 },
+    { x: treeCx - 66, y: baseCy + 16 },
+    { x: treeCx + 96, y: baseCy - 10 },
+    { x: treeCx - 98, y: baseCy - 4 },
+  ];
+  const harvestCratesMarkup = crateSlots
+    .slice(0, stage.crates)
+    .map((slot, idx) => renderHarvestCrate(slot.x, slot.y, idx))
+    .join('\n');
+  const fallenApple =
+    stage.crates < 2
+      ? renderApple(treeCx - 66, baseCy + 14, { isGold: false, radius: 6.8, delay: 0.4 })
+      : renderApple(treeCx - 24, baseCy + 24, { isGold: false, radius: 6.2, delay: 0.4 });
 
   const extraDefs = `
     <linearGradient id="tree-trunk-grad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -280,6 +314,13 @@ export function renderAppleTreeSvg(stats) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Apple Tree Farm Contributions for ${esc(profile.username)}">
   ${renderCardShell({ idPrefix: 'tree', width, height, extraDefs, extraStyles })}
 
+  <!-- Top-right Orchard Growth Stage Badge -->
+  <g transform="translate(606, 30)">
+    <rect x="0" y="0" width="260" height="30" rx="15" fill="#0d1d12" fill-opacity="0.88" stroke="${stage.accent}" stroke-opacity="0.65" stroke-width="1.1" />
+    <circle cx="16" cy="15" r="4.2" fill="${stage.accent}" />
+    <text x="29" y="19" class="mono" font-size="10.8" font-weight="700" fill="${stage.accent}">${esc(stage.label)}<tspan fill="${THEME.textMuted}" font-weight="500"> • ${stage.crates} ${stage.crates === 1 ? 'crate' : 'crates'}</tspan></text>
+  </g>
+
   <!-- Left stats column -->
   <text x="42" y="58" class="mono" font-size="12" font-weight="700" letter-spacing="2" fill="${THEME.green}">ORCHARD CONTRIBUTIONS</text>
   <text x="42" y="114" class="sans" font-size="54" font-weight="800" fill="${THEME.textPrimary}">${esc(totals.totalContributions)}</text>
@@ -292,14 +333,16 @@ export function renderAppleTreeSvg(stats) {
   </g>
 
   <!-- Mini Orchard Legend -->
-  <g transform="translate(42, 268)">
-    <rect x="0" y="0" width="242" height="86" rx="10" fill="#0d1d12" fill-opacity="0.78" stroke="${THEME.panelBorder}" stroke-width="1" />
-    <circle cx="18" cy="22" r="5" fill="${THEME.green}" />
-    <text x="32" y="26" class="sans" font-size="12" fill="${THEME.textSecondary}">Canopy grows with weekly activity</text>
-    <circle cx="18" cy="45" r="5" fill="${THEME.red}" />
-    <text x="32" y="49" class="sans" font-size="12" fill="${THEME.textSecondary}">Red apples = active commit weeks</text>
-    <circle cx="18" cy="68" r="5" fill="${THEME.gold}" />
-    <text x="32" y="72" class="sans" font-size="12" fill="${THEME.textSecondary}">Golden apples = peak streak weeks</text>
+  <g transform="translate(42, 260)">
+    <rect x="0" y="0" width="248" height="104" rx="10" fill="#0d1d12" fill-opacity="0.78" stroke="${THEME.panelBorder}" stroke-width="1" />
+    <circle cx="18" cy="21" r="5" fill="${THEME.green}" />
+    <text x="32" y="25" class="sans" font-size="11.8" fill="${THEME.textSecondary}">Canopy grows with monthly activity</text>
+    <circle cx="18" cy="43" r="5" fill="${THEME.red}" />
+    <text x="32" y="47" class="sans" font-size="11.8" fill="${THEME.textSecondary}">Red apples = active commit weeks</text>
+    <circle cx="18" cy="65" r="5" fill="${THEME.gold}" />
+    <text x="32" y="69" class="sans" font-size="11.8" fill="${THEME.textSecondary}">Golden apples = peak streak weeks</text>
+    <rect x="13" y="81" width="10" height="8" rx="1.5" fill="${THEME.woodLight}" />
+    <text x="32" y="89" class="sans" font-size="11.8" fill="${THEME.textSecondary}">Extra crates unlock as totals grow</text>
   </g>
 
   <text x="42" y="388" class="mono" font-size="12" font-weight="700" fill="${THEME.green}">@${esc(profile.username)}</text>
@@ -331,11 +374,11 @@ export function renderAppleTreeSvg(stats) {
     ${canopyClusters}
   </g>
 
-  <!-- Apples hanging in canopy + harvest crate on farm grass -->
+  <!-- Apples hanging in canopy + dynamic harvest crates on farm grass -->
   <g>
     ${applesMarkup}
     ${fallenApple}
-    ${harvestCrate}
+    ${harvestCratesMarkup}
   </g>
 
   <!-- Warm orchard fireflies -->
