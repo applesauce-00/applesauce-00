@@ -5,11 +5,6 @@
       <stop offset="48%" stop-color="#51311c" />
       <stop offset="100%" stop-color="#2e1b0f" />
     </linearGradient>
-    <linearGradient id="sign-projects-trim" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#5bc276" />
-      <stop offset="50%" stop-color="#f2c14e" />
-      <stop offset="100%" stop-color="#bd2d37" />
-    </linearGradient>
     <radialGradient id="sign-projects-apple" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#e86f78" />
       <stop offset="35%" stop-color="#bd2d37" />
@@ -35,7 +30,7 @@
   <rect x="836" y="54" width="12" height="10" rx="2" fill="#2c190d" />
 
   <!-- Main Wooden Farm Plaque -->
-  <rect x="2" y="6" width="896" height="54" rx="13" fill="url(#sign-projects-wood)" stroke="url(#sign-projects-trim)" stroke-width="1.6" />
+  <rect x="2" y="6" width="896" height="54" rx="13" fill="url(#sign-projects-wood)" stroke="#630b11" stroke-width="2" />
 
   <!-- Subtle wood-grain planks & green orchard moss tint -->
   <g clip-path="url(#sign-projects-clip)">
