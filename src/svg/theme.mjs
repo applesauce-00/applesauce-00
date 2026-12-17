@@ -31,7 +31,7 @@ export const THEME = {
   bgEnd: '#1d3824',
   panelBg: '#102115',
   panelBorder: '#2f5d3b',
-  cardBorder: '#630b11',
+  cardBorder: '#db2e3a',
   textPrimary: '#f5faf2',
   textSecondary: '#c4ddc8',
   textMuted: '#86ae8e',

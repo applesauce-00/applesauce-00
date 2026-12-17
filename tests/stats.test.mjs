@@ -161,7 +161,7 @@ test('SVG renderers generate valid XML-safe cards with no NaN or undefined value
   assert.ok(svgs[0].includes('One commit a day keeps the bugs away.'));
   assert.ok(svgs[0].includes('fill="#261505"'));
   assert.ok(svgs[0].includes('stroke="#331d09"'));
-  assert.ok(svgs[0].includes('stroke="#630b11"'));
+  assert.ok(svgs[0].includes('stroke="#db2e3a"'));
   assert.ok(svgs[1].includes('ORCHARD CONTRIBUTIONS'));
   assert.ok(svgs[1].includes('BOUNTIFUL HARVEST'));
   assert.ok(svgs[2].includes('#1'));
@@ -171,4 +171,5 @@ test('SVG renderers generate valid XML-safe cards with no NaN or undefined value
   assert.ok(svgs[3].includes('Jomarnask/ClassroomReservation'));
   assert.ok(svgs[4].includes('CONTRIBUTION STATS'));
   assert.ok(svgs[5].includes('THE ORCHARD I GREW THIS YEAR'));
+  assert.ok(svgs[5].includes('stroke="#261505"'));
 });
