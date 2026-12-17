@@ -1,0 +1,25 @@
+{
+  "username": "applesauce-00",
+  "displayName": "Kirby Sedoro",
+  "tagline": "Building with Java on GitHub.",
+  "bio": "",
+  "socials": [
+    { "label": "GitHub", "value": "github.com/applesauce-00", "url": "https://github.com/applesauce-00" }
+  ],
+  "featuredCollaboratorRepos": [
+    "Jomarnask/ClassroomReservation"
+  ],
+  "allowPrivateRepoNames": [
+    "Jomarnask/ClassroomReservation"
+  ],
+  "excludeRepos": [
+    "applesauce-00/applesauce-00"
+  ],
+  "excludeForks": true,
+  "includePrivateContributions": true,
+  "includePrivateLanguages": true,
+  "maxHeroLanguages": 4,
+  "maxRankedLanguages": 6,
+  "maxTopProjects": 6,
+  "maxRecentActivity": 4
+}

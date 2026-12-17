@@ -1,0 +1,46 @@
+name: Update Orchard Profile README
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'config.json'
+      - 'src/**'
+      - '.github/workflows/update-profile.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate live Apple Tree & GitHub stats SVGs
+        env:
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: node src/generate.mjs
+
+      - name: Commit updated assets and README
+        run: |
+          if [ -n "$(git status --porcelain assets README.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets README.md
+            git commit -m "chore: refresh live orchard profile stats"
+            git push
+          else
+            echo "No profile stats changes detected."
+          fi
