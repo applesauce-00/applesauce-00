@@ -52,9 +52,9 @@ function renderAppleFarmBackdrop(width, height) {
 
   return `
     <g clip-path="url(#hero-card-clip)">
-      <!-- Warm orchard dusk sky & harvest glow on the right -->
-      <circle cx="752" cy="74" r="72" fill="url(#hero-farm-sun)" />
-      <circle cx="752" cy="74" r="22" fill="#f7d57c" fill-opacity="0.22" />
+      <!-- Warm yellow orchard sun & glow strictly behind hills, silo, barn, and trees -->
+      <circle cx="748" cy="82" r="96" fill="url(#hero-farm-sun)" />
+      <circle cx="748" cy="82" r="23" fill="url(#hero-farm-sun-disc)" />
 
       <!-- Soft orchard clouds -->
       <g fill="#5bc276" fill-opacity="0.09">
@@ -178,9 +178,14 @@ export function renderHeroSvg(stats, config) {
     </linearGradient>
     ${renderAppleDefs('hero')}
     <radialGradient id="hero-farm-sun" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${THEME.gold}" stop-opacity="0.34" />
-      <stop offset="55%" stop-color="${THEME.green}" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="${THEME.bgStart}" stop-opacity="0" />
+      <stop offset="0%" stop-color="#d9c557" stop-opacity="0.58" />
+      <stop offset="45%" stop-color="#d9c557" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#d9c557" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="hero-farm-sun-disc" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#efe18c" />
+      <stop offset="65%" stop-color="#d9c557" />
+      <stop offset="100%" stop-color="#c2ad3e" />
     </radialGradient>
     <linearGradient id="hero-readability" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="${THEME.bgStart}" stop-opacity="0.86" />
